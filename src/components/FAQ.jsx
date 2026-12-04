@@ -5,34 +5,24 @@ import SectionHeading from './ui/SectionHeading';
 
 const faqs = [
   {
-    question: 'Do I need final copy and content before we start?',
+    question: 'How fast do you reply to project enquiries?',
     answer:
-      'No. A rough outline, a few competitors you like, and a sense of the goal is enough to begin. I will help tighten the wording as part of the design. If you already have final copy, even better.',
+      'Within one business day — with clear next steps, a straight answer on fit, or a few questions if the brief needs tightening before a quote.',
   },
   {
-    question: 'How long does a project take?',
+    question: 'Do you handle both design and development?',
     answer:
-      'It depends on scope — a single page moves much faster than a site with brand work behind it. Your exact dates are written into the quote before any work starts, so the schedule is agreed rather than guessed.',
+      'Yes. I handle the visual layout, the UI components, and the front-end implementation end to end, so nothing gets lost between a design file and the live build.',
   },
   {
-    question: 'Can we work together across time zones?',
+    question: 'Can we start with a smaller scope and expand later?',
     answer:
-      'Yes. I work remotely with clients worldwide and reply within one business day. Reviews happen on a shared link, so we do not need to be online at the same time.',
+      'Yes. Projects are structured in clear phases: launch the essential scope first, then add pages, features, or polish once the site is live and earning its keep.',
   },
   {
-    question: 'Do you only design, or do you build as well?',
+    question: 'What do you need from me to get started?',
     answer:
-      'Both. I design the interface and build it in React, Next.js, or plain HTML. Nothing gets lost between a design file and the live site, because the same person owns both.',
-  },
-  {
-    question: 'What happens after launch?',
-    answer:
-      'You get the files, the deployed site, and a short walkthrough so you can make basic updates. A support window is agreed in the scope; ongoing help can be arranged separately.',
-  },
-  {
-    question: 'How do payments work?',
-    answer:
-      'Payment terms are agreed in writing before work begins, and the split is confirmed in your quote. Nothing is charged until you have approved the scope.',
+      'A short summary of what you are building, who it is for, your target timeline, and any references or goals you have in mind. A rough draft is enough — I can tighten the wording with you.',
   },
 ];
 

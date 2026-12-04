@@ -207,6 +207,29 @@
     @apply border-red-600 ring-4 ring-red-600/10;
   }
 
+  /* Selectable scope chips in the contact form (real radio inputs, styled). */
+  .choice {
+    @apply inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-ink/15 bg-white
+      px-4 text-[14px] font-semibold text-ink-soft transition-colors duration-150;
+  }
+
+  .choice:hover {
+    @apply border-brand-400 text-ink;
+  }
+
+  .choice[data-active='true'] {
+    @apply border-brand-600 bg-brand-600 text-white;
+  }
+
+  .choice[data-active='true']:hover {
+    @apply border-brand-700 bg-brand-700 text-white;
+  }
+
+  .choice:has(input:focus-visible) {
+    outline: 3px solid #6d28d9;
+    outline-offset: 3px;
+  }
+
   .hint {
     @apply mt-2 text-sm leading-normal text-ink-muted;
   }

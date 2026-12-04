@@ -3,24 +3,24 @@ import SectionHeading from './ui/SectionHeading';
 
 const steps = [
   {
-    title: 'Intro call',
-    body: 'A 20-minute conversation about the goal, the audience, and what a good outcome looks like. No pitch deck.',
-    output: 'A straight answer on fit.',
+    title: 'Scope & strategy',
+    body: 'We align on the goals, the people using it, the deliverables, and the timeline — with zero fluff.',
+    output: 'A written scope, timeline, and fixed quote.',
   },
   {
-    title: 'Written scope',
-    body: 'A short document with the pages, deliverables, milestones, and a fixed price. Nothing starts until you approve it.',
-    output: 'Fixed price and dates.',
+    title: 'Design & structure',
+    body: 'Wireframes, visual direction, and UI components, crafted for clarity and speed before a line of code is written.',
+    output: 'Approved structure and a clear visual direction.',
   },
   {
-    title: 'Design & build',
-    body: 'Design first, then build in the browser. You review real screens on a link each week, so there are no surprises at the end.',
-    output: 'Weekly review links.',
+    title: 'Build & integration',
+    body: 'Clean, responsive code with real functionality, performance tuning, and QA at every milestone.',
+    output: 'A working build on a review link.',
   },
   {
     title: 'Launch & handover',
-    body: 'I test on real devices, deploy, and hand over the files and accounts with a short walkthrough.',
-    output: 'A site you can run without me.',
+    body: 'Deployment, final checks, and clear documentation, so you can move forward with confidence.',
+    output: 'A live site, the files, and a walkthrough.',
   },
 ];
 

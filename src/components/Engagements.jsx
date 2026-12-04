@@ -4,8 +4,9 @@ import SectionHeading from './ui/SectionHeading';
 
 const options = [
   {
-    name: 'One-page site',
-    summary: 'For a launch, a service, or a portfolio that needs to be live and credible.',
+    name: 'Landing page / starter build',
+    summary:
+      'Ideal for launches, campaigns, and focused service pages that need a clear call to action.',
     includes: [
       'One page, up to six sections',
       'Copy polish on your draft',
@@ -16,27 +17,29 @@ const options = [
     featured: false,
   },
   {
-    name: 'Site + brand',
-    summary: 'For a new business that needs the website and the visuals to make sense together.',
+    name: 'Full website / web app',
+    summary:
+      'For growing brands and products that need multi-page architecture, custom UI, and integrations.',
     includes: [
-      'Everything in the one-page site',
-      'Logo and colour foundations',
-      'Three poster or social pieces',
-      'Short brand handover guide',
+      'Multi-page architecture and navigation',
+      'Custom UI and a reusable component set',
+      'Back-end integration where the project needs it',
+      'Performance and accessibility pass',
     ],
-    timeline: 'Typical: 3–4 weeks*',
+    timeline: 'Typical: 3–6 weeks*',
     featured: true,
   },
   {
-    name: 'Product UI partner',
-    summary: 'For teams shipping an app or dashboard that needs structure before it scales.',
+    name: 'Ongoing design & engineering',
+    summary:
+      'Flexible collaboration for iterative improvements, new features, and continuous polish.',
     includes: [
-      'Flow and wireframe review',
-      'Design system and components',
-      'Clickable prototype for testing',
-      'Developer-ready handoff',
+      'A weekly or monthly retainer',
+      'New pages, features, and fixes',
+      'Design and build in the same loop',
+      'Direct access to the person doing the work',
     ],
-    timeline: 'Typical: ongoing, weekly*',
+    timeline: 'Typical: ongoing*',
     featured: false,
   },
 ];

@@ -1,4 +1,14 @@
-const tools = ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Flutter', 'Kotlin', 'Photoshop'];
+const tools = [
+  'React',
+  'Next.js',
+  'TypeScript',
+  'Tailwind CSS',
+  'Supabase',
+  'Figma',
+  'Photoshop',
+  'Flutter',
+  'Kotlin',
+];
 
 export default function Tools() {
   return (

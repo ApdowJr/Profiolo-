@@ -5,9 +5,9 @@ import { navLinks, site } from '../data/site';
 const CURRENT_YEAR = new Date().getFullYear();
 
 const serviceLinks = [
-  { label: 'Website design & build', href: '#services' },
-  { label: 'Product & dashboard UI', href: '#services' },
-  { label: 'Brand & campaign visuals', href: '#design' },
+  { label: 'UI/UX & web builds', href: '#services' },
+  { label: 'Brand identity & visual systems', href: '#services' },
+  { label: 'Interactive & full-stack workflows', href: '#services' },
 ];
 
 export default function Footer() {
@@ -21,7 +21,7 @@ export default function Footer() {
               <span className="h-2 w-2 rounded-full bg-brand-400" aria-hidden="true" />
             </a>
             <p className="mt-3 max-w-xs text-base leading-relaxed text-[#C9C5BC]">
-              Website design, front-end development, and brand visuals by Apdirahman (ApdowJr).
+              Web builds, UI/UX design, and visual identity — crafted with clarity and precision.
             </p>
             <a
               href={`mailto:${site.email}`}
@@ -108,7 +108,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[14px] text-[#C9C5BC]">
-            © {CURRENT_YEAR} {site.studio} — designed and built by {site.owner}.
+            © {CURRENT_YEAR} {site.studio}. All rights reserved.
           </p>
           <a
             href="#home"

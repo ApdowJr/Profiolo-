@@ -8,30 +8,35 @@ import { site } from '../data/site';
 
 const builds = [
   {
-    name: 'Flowtop',
-    initial: 'F',
-    kind: 'Mobile app',
-    platform: 'Flutter · iOS & Android',
-    description: 'A cross-platform productivity app for keeping tasks and lists in order across screens.',
-    repo: 'https://github.com/ApdowJr/Flowtop',
+    name: 'MideSync',
+    initial: 'M',
+    kind: 'Product UI',
+    platform: 'SaaS · Messaging',
+    role: 'Product UI/UX & front-end architecture',
+    description:
+      'An all-in-one customer support and messaging SaaS interface, built around fast workflows and clean multi-channel UX.',
+    repo: null,
     demo: null,
   },
   {
-    name: 'Xasuus',
-    initial: 'X',
-    kind: 'Android app',
-    platform: 'Kotlin · Material Design',
+    name: 'Muke E',
+    initial: 'M',
+    kind: 'Web experience',
+    platform: 'Dark mode · Responsive',
+    role: 'Web design & build',
     description:
-      'An offline-first Android notes app written in Kotlin. “Xasuus” means memory in Somali.',
-    repo: 'https://github.com/ApdowJr/Xasuus',
-    demo: null,
+      'A dark-mode web experience engineered for high contrast, smooth navigation, and responsive performance.',
+    repo: 'https://github.com/ApdowJr/Muke-E',
+    demo: 'https://muke-e.vercel.app',
   },
   {
     name: 'tflash-pro',
     initial: 'T',
-    kind: 'Web app',
+    kind: 'Studio site',
     platform: 'TypeScript · React · Vercel',
-    description: 'A TypeScript web app with a live production deployment on Vercel.',
+    role: 'Design & development',
+    description:
+      'A creative studio and portfolio system focused on speed, visual hierarchy, and lead capture — designed, built, and deployed.',
     repo: 'https://github.com/ApdowJr/tflash-pro',
     demo: 'https://tfalsh-pro.vercel.app',
   },
@@ -110,9 +115,6 @@ function BuildCover({ build }) {
 
       <div className="relative flex items-start justify-between gap-3">
         <span className="rounded-full border border-white/20 bg-white/[0.06] px-3 py-1.5 text-[12px] font-semibold text-white/85">
-          Self-initiated
-        </span>
-        <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/70">
           {build.kind}
         </span>
       </div>
@@ -148,7 +150,7 @@ export default function Work() {
             eyebrow="Selected work"
             titleId="work-title"
             title="Work you can open and click"
-            intro="Self-initiated builds and print pieces. Open the code, try a live deployment, or view a poster at full size."
+            intro="Selected web builds, UI systems, and visual identity pieces — each with clear scope and execution."
             action={
               <a href={site.github} target="_blank" rel="noreferrer" className="btn btn-secondary">
                 <FaGithub size={18} aria-hidden="true" />
@@ -163,8 +165,8 @@ export default function Work() {
           <Reveal>
             <h3 className="display-3">Web &amp; product builds</h3>
             <p className="mt-2 max-w-2xl text-base text-ink-muted">
-              Projects I designed and built myself. Open the code, or try the live deployment where one
-              exists.
+              Interfaces and sites taken from concept to production — open the code, or try the live
+              deployment where one exists.
             </p>
           </Reveal>
 
@@ -178,6 +180,9 @@ export default function Work() {
                   <div className="flex flex-1 flex-col px-5 pb-5 pt-3">
                     <h4 className="font-heading text-lg font-extrabold tracking-tight">{build.name}</h4>
                     <p className="mt-2 text-base leading-relaxed text-ink-muted">{build.description}</p>
+                    <p className="mt-3 text-[13px] leading-snug text-ink-muted">
+                      <span className="font-bold text-ink">Role:</span> {build.role}
+                    </p>
                     <div className="mt-auto flex flex-wrap gap-2 pt-5">
                       {build.demo ? (
                         <a
@@ -186,19 +191,27 @@ export default function Work() {
                           rel="noreferrer"
                           className="btn btn-primary btn-sm"
                         >
-                          Live demo
+                          Live preview
                           <ArrowUpRight size={15} aria-hidden="true" />
                         </a>
                       ) : null}
-                      <a
-                        href={build.repo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn btn-secondary btn-sm"
-                      >
-                        <FaGithub size={15} aria-hidden="true" />
-                        View code
-                      </a>
+                      {build.repo ? (
+                        <a
+                          href={build.repo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn btn-secondary btn-sm"
+                        >
+                          <FaGithub size={15} aria-hidden="true" />
+                          View code
+                        </a>
+                      ) : null}
+                      {!build.demo && !build.repo ? (
+                        <a href="#contact" className="btn btn-secondary btn-sm">
+                          Ask about this build
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                      ) : null}
                     </div>
                   </div>
                 </article>

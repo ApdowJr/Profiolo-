@@ -1,46 +1,46 @@
-import { ArrowRight, Check, Code2, LayoutDashboard, Palette } from 'lucide-react';
+import { ArrowRight, Check, Code2, Database, Palette } from 'lucide-react';
 import Reveal from './ui/Reveal';
 import SectionHeading from './ui/SectionHeading';
 
 const services = [
   {
     icon: Code2,
-    title: 'Website design & build',
-    summary: 'A site that explains what you do and makes the next step easy — designed and built as one job.',
+    title: 'UI/UX & Web Builds',
+    summary:
+      'Custom responsive web applications and conversion-focused sites, engineered to load fast and read clearly.',
     includes: [
-      'Responsive layouts for phone, tablet, and desktop',
-      'A production build in React, Next.js, or plain HTML',
-      'Keyboard-friendly, screen-reader-ready UI',
-      'Launch, handover, and a short walkthrough',
+      'Custom web apps in Next.js, React, TypeScript, and Tailwind CSS',
+      'Performance optimisation, clean architecture, and mobile-first layouts',
+      'Conversion-focused landing pages and business websites',
     ],
-    bestFor: 'small teams and founders who need a site live, not a slide deck.',
+    bestFor: 'founders and small teams who need a site live, not a slide deck.',
     link: { label: 'See web builds', href: '#web-work' },
   },
   {
-    icon: LayoutDashboard,
-    title: 'Product & dashboard UI',
-    summary: 'Interfaces for apps and admin tools, where people need to find things quickly and trust what they see.',
-    includes: [
-      'User flows, wireframes, and clickable prototypes',
-      'A reusable design system: colour, type, components',
-      'Data-heavy tables, filters, and empty states',
-      'Developer-ready specs and exported assets',
-    ],
-    bestFor: 'founders shipping a first version — or fixing a messy one.',
-    link: { label: 'See product work', href: '#web-work' },
-  },
-  {
     icon: Palette,
-    title: 'Brand & campaign visuals',
-    summary: 'Posters, social campaigns, and identity basics with the same care as the product itself.',
+    title: 'Brand Identity & Visual Systems',
+    summary:
+      'Logo systems, type hierarchies, and campaign visuals that keep every touchpoint recognisably on-brand.',
     includes: [
-      'Poster and social art direction',
-      'Logo, colour, and type foundations',
-      'Photoshop retouching and composites',
-      'Print- and screen-ready files',
+      'Logo systems, typography hierarchies, and colour guidelines',
+      'Campaign posters, social media visuals, and digital brand assets',
+      'One consistent visual direction from concept to final export',
     ],
     bestFor: 'launches, events, and brands that want to look fearless.',
     link: { label: 'See design work', href: '#design' },
+  },
+  {
+    icon: Database,
+    title: 'Interactive & Full-Stack Workflows',
+    summary:
+      'The real functionality behind the interface — authentication, data, APIs, and the flows your business runs on.',
+    includes: [
+      'Back-end integration, authentication, and database-backed features',
+      'Automated communication flows, APIs, and custom client tools',
+      'A scalable foundation ready for future product growth',
+    ],
+    bestFor: 'products that need real functionality, not just a mockup.',
+    link: { label: 'See live builds', href: '#web-work' },
   },
 ];
 
@@ -52,8 +52,8 @@ export default function Services() {
           <SectionHeading
             eyebrow="What I do"
             titleId="services-title"
-            title="Three ways I can help"
-            intro="Most projects start as one of these. If yours needs two, it is scoped as a single job — not two invoices."
+            title="Solutions built to grow your brand"
+            intro="Clean engineering and intentional design, tailored to your goals."
             action={
               <a href="#contact" className="btn btn-secondary">
                 Start a project

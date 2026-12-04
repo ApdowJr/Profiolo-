@@ -1,11 +1,6 @@
-import { ArrowDown, ArrowRight, Check } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import Reveal from './ui/Reveal';
-
-const assurances = [
-  'One person, first sketch to launch',
-  'Replies within one business day',
-  'Remote, working worldwide',
-];
+import { stats } from '../data/site';
 
 function SampleLayout() {
   return (
@@ -71,7 +66,7 @@ export default function Hero() {
           <Reveal>
             <p className="inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-white/70 px-4 py-2 text-[13px] font-semibold text-ink-soft">
               <span className="h-2 w-2 rounded-full bg-brand-600" aria-hidden="true" />
-              Independent design &amp; development studio
+              Web builds · UI/UX · visual identity
             </p>
           </Reveal>
 
@@ -84,9 +79,8 @@ export default function Hero() {
 
           <Reveal delay={0.1}>
             <p className="lead mt-5 max-w-[34rem]">
-              Qimeee is the studio of Apdirahman (ApdowJr). I design the interface, build it in React or
-              Next.js, and create the brand visuals — one person, start to launch, for founders and small
-              teams.
+              Modern web development, UI/UX design, and visual identity crafted by Apdow Jr — built for
+              speed, clarity, and real business conversions.
             </p>
           </Reveal>
 
@@ -102,11 +96,13 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <ul className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-5">
-              {assurances.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-base font-medium text-ink-soft">
-                  <Check size={17} strokeWidth={3} className="mt-0.5 shrink-0 text-brand-600" aria-hidden="true" />
-                  {item}
+            <ul className="mt-8 grid max-w-[34rem] grid-cols-3 gap-3 border-t border-ink/10 pt-5">
+              {stats.map((stat) => (
+                <li key={stat.label}>
+                  <p className="font-heading text-[1.5rem] font-extrabold leading-none tracking-tight text-ink">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1.5 text-[12.5px] font-medium leading-snug text-ink-muted">{stat.label}</p>
                 </li>
               ))}
             </ul>
@@ -138,7 +134,7 @@ export default function Hero() {
                 className="h-11 w-11 rounded-full bg-brand-100 object-cover object-top ring-2 ring-white"
               />
               <div>
-                <p className="text-sm font-bold leading-tight">Apdirahman (ApdowJr)</p>
+                <p className="text-sm font-bold leading-tight">Apdow Jr</p>
                 <p className="text-[13px] leading-tight text-ink-muted">Designer &amp; developer</p>
               </div>
             </div>

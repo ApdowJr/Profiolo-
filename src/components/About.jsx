@@ -1,11 +1,11 @@
-import { ArrowRight, Download, Mail } from 'lucide-react';
+import { ArrowRight, Check, Download, Mail } from 'lucide-react';
 import Reveal from './ui/Reveal';
 import { site } from '../data/site';
 
-const facts = [
-  { value: '24+', label: 'Projects delivered' },
-  { value: '3+', label: 'Years designing & building' },
-  { value: '1', label: 'Person you talk to' },
+const highlights = [
+  'Direct communication with the person building your product',
+  'A balance of visual craft, UX clarity, and clean code',
+  'Reliable delivery from first concept to live production',
 ];
 
 export default function About() {
@@ -25,7 +25,7 @@ export default function About() {
             />
             <img
               src="/images/portrait-800.webp"
-              alt="Portrait of Apdirahman, designer and developer behind Qimeee"
+              alt="Portrait of Apdow Jr, designer and developer"
               width="800"
               height="1200"
               loading="lazy"
@@ -35,8 +35,8 @@ export default function About() {
           </div>
           <div className="mt-5 flex items-center justify-between gap-3 px-1">
             <div>
-              <p className="font-heading text-base font-bold text-[#F6F4EE]">Apdirahman</p>
-              <p className="text-[13px] text-[#C9C5BC]">ApdowJr · Designer &amp; developer</p>
+              <p className="font-heading text-base font-bold text-[#F6F4EE]">Apdow Jr</p>
+              <p className="text-[13px] text-[#C9C5BC]">Designer &amp; developer</p>
             </div>
             <span className="font-signature -rotate-2 text-3xl font-bold text-brand-300" aria-hidden="true">
               ApdowJr
@@ -54,25 +54,30 @@ export default function About() {
 
           <Reveal delay={0.08}>
             <p className="mt-6 text-[1.0625rem] leading-relaxed text-[#E7E3DA]">
-              I&apos;m Apdirahman — a full-stack developer and visual designer, and the founder of{' '}
-              <span className="font-semibold text-amber">Jr Graphics</span>, the print and identity side of the
-              studio. I design in the browser, write the front-end code, and make the posters myself, so the
-              brand and the website don&apos;t drift apart.
+              I&apos;m Apdow Jr — a designer and developer bridging visual craft with practical software
+              engineering. Instead of passing your project between disconnected hands, I handle the visual
+              direction, the interface structure, and the technical build directly, so nothing gets lost in
+              translation.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#C9C5BC]">
-              I care about the unglamorous parts: readable type, fast pages, obvious buttons, and a site you can
-              update without calling me. If a visual gets in the way of the message, it goes — however good it
-              looks on its own.
+              I also run <span className="font-semibold text-amber">Jr Graphics</span>, the print and identity
+              side of the studio, and I care about the unglamorous parts: readable type, fast pages, obvious
+              buttons, and a site you can update without calling me.
             </p>
           </Reveal>
 
-          <Reveal delay={0.12} className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {facts.map((fact) => (
-              <div key={fact.label} className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-4">
-                <p className="font-display text-2xl font-extrabold text-brand-300">{fact.value}</p>
-                <p className="mt-1 text-[13px] font-medium leading-snug text-[#C9C5BC]">{fact.label}</p>
-              </div>
-            ))}
+          <Reveal delay={0.12}>
+            <ul className="mt-7 grid gap-2.5">
+              {highlights.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base leading-snug text-[#E7E3DA]"
+                >
+                  <Check size={17} strokeWidth={3} className="mt-0.5 shrink-0 text-brand-300" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
           <Reveal delay={0.16} className="mt-8 flex flex-wrap items-center gap-3">
