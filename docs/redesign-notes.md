@@ -202,7 +202,7 @@ Mobile-first, breakpoints at 640 / 768 / 1024px.
 
 | Item | Status | Where it shows |
 |---|---|---|
-| "Qimeee" as the studio wordmark | **Assumption** — the screenshot says ApdowJr; the brief says Qimeee | Nav, title, footer; change `site.brand` |
+| Brand wordmark | **Resolved** — Apdow Jr; the earlier Qimeee working title is retired | Nav, title, footer; `site.brand` |
 | Offer / audience | **Inferred** from the screenshot's services and copy | Hero, Services |
 | "24+ projects", "3+ years", "1 day reply" | **Carried over from the existing site and the owner's brief, not independently verified** | Hero trust bar; About |
 | "Replies within one business day" | Carried over from the existing copy ("usually reply within a day") | Hero, FAQ, Contact |
@@ -277,6 +277,8 @@ src/
 
 ## 11. Refinement pass — hero typography and page rhythm
 
+> Copy in this section is from the pre-rebrand pass; §12 supersedes the wording. The type measurements still apply.
+
 A second review focused on one complaint: the hero headline dominated the screen, ran to 7–8 short lines, and the page below it had loose spacing. The screenshot supplied with that review is of the **old** live site (`profiolo.vercel.app`), not this rebuild; the problems were reproduced on the rebuild and fixed in place, without changing palette, nav, section order, or copy meaning.
 
 ### Why the headline needed more than a smaller font
@@ -305,7 +307,7 @@ So the H1 now uses the heading family, which is already in the brand system, whi
 - Hero: two equal columns (was 1.02/0.98), 48px gap, mock-up max 520px (was 540) and slightly taller; top/bottom padding 128/80px at desktop (was 160/96).
 - Section rhythm: 96px desktop (was 112), so consecutive sections stop feeling like separate pages.
 - H2 capped at 40px (was 41.6) and the two headings that wrapped badly were tightened: About → "One person, start to finish." (was 4–5 lines ending in "person." at 1024), FAQ → "Questions, answered" (was 3 lines ending in "ask first").
-- Gallery sub-heading now uses the H3 scale, matching the "Web & product builds" sub-heading on the same section; hero assurance typography aligned to 16px.
+- Gallery sub-heading now uses the H3 scale, matching the "Web & product builds" sub-heading on the same section; supporting copy aligned to the same 16px baseline.
 - Mobile nav now shows a compact "Start" pill next to the menu button, so the primary action is reachable before opening the menu.
 
 ### Anything that is still a judgement call
