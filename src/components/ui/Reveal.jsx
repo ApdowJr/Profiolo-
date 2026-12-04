@@ -1,15 +1,56 @@
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 
-export default function Reveal({ children, delay = 0, y = 28, className = '', once = true }) {
+/**
+ * Reveals children once when they scroll into view.
+ *
+ * - CSS handles the transition, so there is no animation library in the bundle.
+ * - `prefers-reduced-motion` shows everything immediately (see index.css).
+ * - A short fallback timer makes sure content is never left hidden if the
+ *   IntersectionObserver never fires.
+ */
+export default function Reveal({ children, delay = 0, className = '', as: Tag = 'div', ...rest }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined');
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -64px 0px', threshold: 0.01 }
+    );
+
+    observer.observe(node);
+
+    // Safety net for the rare case the observer never fires while the block is
+    // on screen. Off-screen blocks keep their reveal for when they are reached.
+    const fallback = window.setTimeout(() => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) setVisible(true);
+    }, 2000);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+    };
+  }, []);
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: '-70px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+    <Tag
+      ref={ref}
+      className={`reveal ${visible ? 'is-visible' : ''} ${className}`.trim()}
+      style={{ '--reveal-delay': `${delay}s` }}
+      {...rest}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 }

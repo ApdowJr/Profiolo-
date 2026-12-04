@@ -1,45 +1,53 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
         cream: '#F9F7F2',
-        ink: '#121212',
-        accent: '#8B5CF6',
-        accentDeep: '#7C3AED',
-        amber: '#F59E0B',
-        amberDeep: '#B45309',
+        paper: '#FFFFFF',
+        ink: {
+          DEFAULT: '#121212',
+          soft: '#3B3733',
+          muted: '#5C5650',
+        },
+        brand: {
+          50: '#F6F2FF',
+          100: '#EDE6FF',
+          200: '#DCCCFF',
+          300: '#C4B0FF',
+          400: '#A78BFA',
+          500: '#8B5CF6',
+          600: '#6D28D9',
+          700: '#5B21B6',
+          900: '#2E1065',
+        },
+        amber: {
+          DEFAULT: '#F59E0B',
+          deep: '#B45309',
+          soft: '#FEF3C7',
+        },
+        night: {
+          DEFAULT: '#0C0C0E',
+          soft: '#17171A',
+          line: '#2B2B31',
+        },
       },
       fontFamily: {
         display: ['Syne', 'Plus Jakarta Sans', 'sans-serif'],
         heading: ['"Plus Jakarta Sans"', 'sans-serif'],
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
         signature: ['Caveat', 'cursive'],
       },
+      maxWidth: {
+        shell: '72rem',
+      },
       boxShadow: {
-        soft: '0 20px 60px -20px rgba(18,18,18,0.18)',
-        glow: '0 0 24px rgba(139,92,246,0.55)',
-        'glow-amber': '0 0 24px rgba(245,158,11,0.5)',
+        card: '0 1px 2px rgba(18, 18, 18, 0.04), 0 18px 40px -28px rgba(18, 18, 18, 0.35)',
+        lift: '0 2px 4px rgba(18, 18, 18, 0.04), 0 32px 70px -36px rgba(18, 18, 18, 0.45)',
       },
-      keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
-        'spin-slow': {
-          to: { transform: 'rotate(360deg)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-12px)' },
-        },
-      },
-      animation: {
-        marquee: 'marquee 30s linear infinite',
-        'spin-slow': 'spin-slow 16s linear infinite',
-        float: 'float 6s ease-in-out infinite',
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },
