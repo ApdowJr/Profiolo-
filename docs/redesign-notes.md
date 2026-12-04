@@ -1,12 +1,12 @@
-# Qimeee landing page — redesign notes
+# Apdow Jr landing page — design & conversion notes
 
-**Scope:** the single-page site in the attached screenshot (`profiolo.vercel.app`).
+**Scope:** the single-page site in the original screenshot (`profiolo.vercel.app`), then refined and re-positioned as **Apdow Jr**.
 **Delivered as:** a rebuilt React landing page in this branch, plus this document.
 **Preview:** run `npm run dev` (the design is also deployable as-is).
 
 ---
 
-## 1. What Qimeee offers, who it is for, and what visitors should do
+## 1. What Apdow Jr offers, who it is for, and what visitors should do
 
 The screenshot is clear enough on the offer, even though it never says it in one sentence. It is a **one-person design and development studio** selling three things:
 
@@ -18,18 +18,18 @@ The screenshot is clear enough on the offer, even though it never says it in one
 
 **The one main action:** start a project → a short enquiry. Everything else (work, process, FAQ) exists to remove doubt before that step. The secondary action is inspecting real work; there is no product demo to watch, so "Watch demo" would have been invented.
 
-**What the screenshot does not tell us** (so it is not asserted anywhere): pricing, availability, location, client names, testimonials, response time beyond "usually reply within a day", conversion results, or what "Qimeee" refers to.
+**What the screenshot does not tell us** (so it is not asserted anywhere): pricing, availability, location, client names, testimonials, conversion results, or response time beyond the stated one-business-day target.
 
 ### About the name
 
-The screenshot is branded **ApdowJr / Jr Graphics**; the brief calls the site **Qimeee**. I treated **Qimeee as the studio brand** and kept **Apdirahman (ApdowJr)** as the person behind it, with **Jr Graphics** as the print/identity arm. That reading keeps the existing identity intact and makes the name change a one-line edit:
+The original rebuild used **Qimeee** as a working studio title, with **Apdirahman (ApdowJr)** as the person and **Jr Graphics** as the print arm. That working title has been retired: the brand is now **Apdow Jr** everywhere — nav, page title, meta, hero, about, contact draft, and footer. Jr Graphics stays as the print/identity label on the poster work.
+
+The rename is centralised, so it is a one-file edit:
 
 ```js
 // src/data/site.js
-export const site = { brand: 'qimeee', studio: 'Qimeee', /* … */ };
+export const site = { brand: 'apdow jr', studio: 'Apdow Jr', owner: 'Apdow Jr', /* … */ };
 ```
-
-If Qimeee is actually a different product, swap that file and the section components — the content is centralised rather than scattered through markup.
 
 ---
 
@@ -38,14 +38,14 @@ If Qimeee is actually a different product, swap that file and the section compon
 | # | Area | What the screenshot does | Why it costs the visitor | What replaced it |
 |---|---|---|---|---|
 | 1 | Hero headline | "I'm **Apdirahman**" set at ~130px | Says who, not what. A first-time visitor has to scroll to learn the offer. | Outcome-led H1 with what the studio does. |
-| 2 | Hero subline | "Full-Stack Developer & Visual Designer (ApdowJr)" | Repeats the eyebrow pill and the name; adds no new information. | One sentence: studio, method, stack, audience. |
+| 2 | Hero subline | "Full-Stack Developer & Visual Designer (ApdowJr)" | Repeats the eyebrow pill and the name; adds no new information. | One positioning sentence: offer, craft, and the outcome (speed, clarity, conversions). |
 | 3 | Hero decoration | Portrait + 5 floating skill pills + rotating "HIRE ME" stamp + social rail + review card + pull quote | Eight elements compete around one portrait; pills overlap the image and each other; nothing is scannable. | One labelled device mock-up showing the work, plus a single identity row. |
 | 4 | Hero proof | "Client Reviews ★★★★★ 5.0", "GitHub Active" | Unsupported claims. There is no source, count, or name; a fake-looking rating erodes trust. | Removed. Real, linkable work is the proof. |
 | 5 | Calls to action | "Let's Talk" (nav), "View Portfolio", "Hire Me" | Three near-equal actions; visitors have to choose between synonyms. | One primary ("Start a project") repeated consistently, one secondary ("See selected work"). |
 | 6 | Ticker | Rotated marquee of keywords, entering mid-word ("BOARD DESIGN") | Motion + clipped words read as a bug, not a message. | Static "Built and designed with" strip — information without animation. |
-| 7 | Section heading | "How I Bring Ideas to Life" | Vague; does not say these are services or who they are for. | "Three ways I can help" + a sentence on scope. |
+| 7 | Section heading | "How I Bring Ideas to Life" | Vague; does not say these are services or who they are for. | "Solutions built to grow your brand" + a sentence on approach. |
 | 8 | Services | Five accordions, all but one collapsed; "View All Services" only expands them | 80% of the offer is hidden behind clicks, and the button label promises a page that does not exist. | Three always-visible cards: summary, four deliverables, "best for", example link. |
-| 9 | Services taxonomy | Web dev, UI/UX, graphic design, dashboard design, branding | Five overlapping labels make the buyer guess which one they need. | Three clear jobs; dashboards folded into product UI, branding into brand visuals. |
+| 9 | Services taxonomy | Web dev, UI/UX, graphic design, dashboard design, branding | Five overlapping labels make the buyer guess which one they need. | Three clear jobs: UI/UX & web builds, brand systems, interactive/full-stack. |
 | 10 | Work section | "Featured Projects", tabs for All / Code / Graphic Design | Tabs duplicate the nav and hide work; the label "Projects" is vague. | Two labelled subsections (builds, print) with no filter UI to learn. |
 | 11 | Work cards | No imagery, star counts (1–2) as proof, "View on GitHub" as the primary action | Sends visitors off-site and makes small star counts the first impression. | Consistent project covers, plain-language descriptions, code + live demo where one exists. |
 | 12 | Design gallery | White captions painted over the artwork; the caption on the light Xaasuus poster is effectively unreadable | Text disappears into the image; contrast changes per artwork. | Captions below each piece on a white card; consistent 4:5 frame; accessible lightbox. |
@@ -68,18 +68,19 @@ Order follows the way a stranger decides: *what is this → what do I get → ca
 | 1 | Sticky nav | Orientation + persistent conversion path | Services · Work · Process · About · FAQ | **Start a project** |
 | 2 | Hero | State the offer, audience, and next step in one screen | "Websites that look sharp, load fast, and turn visitors into enquiries." | Start a project / See selected work |
 | 3 | Tools strip | Quick technical credibility without a marquee | "Built and designed with" + 7 tools | — |
-| 4 | Services | Make the offer concrete and self-selecting | "Three ways I can help" | See web builds / product work / design work |
-| 5 | Selected work | Proof, with real artefacts | "Work you can open and click" | Live demo, View code, open artwork |
+| 4 | Services | Make the offer concrete and self-selecting | "Solutions built to grow your brand" | See web builds / design work / live builds |
+| 5 | Selected work | Proof, with real artefacts | "Work you can open and click" | Live preview, View code, open artwork |
 | 6 | Process | Remove fear of the unknown | "Four steps, no mystery" | — |
-| 7 | About | Put a face and a working style behind the work | "One designer, one developer, one accountable person." | Work with me / Download CV |
+| 7 | About | Put a face and a working style behind the work | "One person, start to finish." | Work with me / Download CV |
+| 7b | Testimonials | Third-party proof | Hidden until real quotes are supplied (`src/data/site.js`) | — |
 | 8 | Engagements | Show project shapes before the pricing conversation | "Pick the shape of the project" | Request a quote |
-| 9 | FAQ | Handle the six questions that block an enquiry | "The things people ask first" | Ask a question |
+| 9 | FAQ | Handle the four questions that block an enquiry | "Questions, answered" | Ask a question |
 | 10 | Contact | Convert, with a form that explains itself | "Tell me what you're building." | Send project details |
 | 11 | Footer | Navigation, contact, housekeeping | — | Back to top |
 
 **Deliberately missing sections**
 
-- **Testimonials:** no real quotes, names, or companies exist in the source material, so the section is omitted rather than faked. Recommended slot: after *Selected work*; the design language (white card, 32px radius, eyebrow label) is already there to drop them in.
+- **Testimonials:** real quotes, names, or companies do not exist in the source material, so the section is built but hidden rather than faked. Add `{ quote, name, role }` entries to `testimonials` in `src/data/site.js` and it appears between About and Engagements.
 - **Pricing:** no prices exist. Engagement shapes are shown instead, with timelines explicitly marked as placeholders.
 - **"Watch demo":** there is no product to demo; the secondary action is the work itself.
 
@@ -90,17 +91,17 @@ Order follows the way a stranger decides: *what is this → what do I get → ca
 | Element | Before | After |
 |---|---|---|
 | H1 | I'm Apdirahman | Websites that look sharp, load fast, and turn visitors into enquiries. |
-| Hero support | Full-Stack Developer & Visual Designer (ApdowJr) | Qimeee is the studio of Apdirahman (ApdowJr). I design the interface, build it in React or Next.js, and create the brand visuals around it — one person, start to launch, for founders and small teams who need a site they can trust. |
+| Hero support | Full-Stack Developer & Visual Designer (ApdowJr) | Modern web development, UI/UX design, and visual identity crafted by Apdow Jr — built for speed, clarity, and real business conversions. |
 | Primary CTA | Hire Me / Let's Talk / View Portfolio | Start a project |
 | Secondary CTA | — | See selected work |
-| Services heading | How I Bring Ideas to Life | Three ways I can help |
-| Services intro | *(none)* | Most projects start as one of these. If yours needs two, it is scoped as a single job — not two invoices. |
+| Services heading | How I Bring Ideas to Life | Solutions built to grow your brand |
+| Services intro | *(none)* | Clean engineering and intentional design, tailored to your goals. |
 | Work heading | Featured Projects | Work you can open and click |
-| Work intro | Live repositories from github.com/ApdowJr plus a curated wall of graphic design from Jr Graphics. | Self-initiated builds and print pieces. Open the code, try a live deployment, or view a poster at full size. |
-| About heading | Who is Apdirahman? | One designer, one developer, one accountable person. |
+| Work intro | Live repositories from github.com/ApdowJr plus a curated wall of graphic design from Jr Graphics. | Selected web builds, UI systems, and visual identity pieces — each with clear scope and execution. |
+| About heading | Who is Apdirahman? | One person, start to finish. |
 | Process | *(none)* | Four steps, no mystery. You always know what is happening, what comes next, and what it costs. |
 | Engagements | *(none)* | Pick the shape of the project |
-| FAQ | *(none)* | The things people ask first |
+| FAQ | *(none)* | Questions, answered |
 | Contact heading | Let's build something bold. | Tell me what you're building. |
 | Form CTA | Send Message | Send project details |
 | Form note | *(none)* | This opens your email app with the details filled in — nothing is sent automatically. |
@@ -112,7 +113,7 @@ Full final copy lives next to the markup so it can be edited in place; shared st
 
 ## 5. Visual design system
 
-The brand direction is kept: cream paper, black ink, purple accent, amber as the Jr Graphics/attention accent, Syne display type.
+The brand direction is kept: cream paper, black ink, purple accent, amber as the Jr Graphics/attention accent, Syne section titles. The hero headline uses Plus Jakarta Sans — see §11 for the measurement behind that switch.
 
 ### Colour tokens and measured contrast
 
@@ -131,15 +132,16 @@ The previous accent purple `#8B5CF6` measured **3.95:1** on cream — fine for l
 
 ### Typography
 
-- **Display:** Syne 800, `clamp(2.35rem, 5.6vw, 4.1rem)` for H1, `clamp(1.85rem, 3.6vw, 2.9rem)` for H2, tracking −0.025em.
-- **Headings:** Plus Jakarta Sans 800 for card titles.
+- **Hero H1:** Plus Jakarta Sans 800, `clamp(2.125rem, 1.06rem + 2.7vw, 3.5rem)`, line-height 1.1, tracking −0.025em, `text-wrap: balance`, max-width 34rem.
+- **Section titles (H2):** Syne 800, `clamp(1.75rem, 1rem + 2.1vw, 2.5rem)`, line-height 1.12, tracking −0.02em.
+- **Card/sub-section titles (H3):** Plus Jakarta Sans 800 at 22–24px.
 - **Body:** Inter, 17px base on cream sections, 16px inside cards, line-height 1.6–1.7.
 - **Labels/eyebrows:** 13px, 0.16em tracking, uppercase — never below 12px for meaningful text.
 - No text under 12px except decorative mock-up chrome; the previous 10–11px labels are gone.
 
 ### Components and spacing
 
-- 4px spacing base; section padding 64 / 80 / 112px (mobile / tablet / desktop); container max 1152px with 20/32px gutters.
+- 4px spacing base; section padding 64 / 80 / 96px (mobile / tablet / desktop); container max 1152px with 20/32px gutters.
 - Radius scale: 24px cards, 32px feature panels, 16px inputs, pills for buttons and chips. Previously 2rem, 2.5rem, 2.6rem, 3rem were mixed within one screen.
 - Buttons: 48px minimum height (44px small), one primary (purple) and one secondary (2px ink outline) style; hover, active, and 3px focus ring defined once in `index.css`.
 - Cards: white surface, 1px `ink/10` border, shared hover lift; the same card skin is used for services, work, engagements, and FAQ.
@@ -153,7 +155,7 @@ The previous accent purple `#8B5CF6` measured **3.95:1** on cream — fine for l
 ### Motion
 
 - Removed: marquee, rotating stamp, magnetic buttons, tilt cards, animated counters, pulsing dots, bouncing scroll cue — and the animation library that drove them.
-- Kept: one 550ms fade-and-rise per section, hover colour/lift, chevron rotation. The reveal is a CSS transition toggled by an `IntersectionObserver`, with a fallback timer so content is never stranded hidden; everything collapses to instant under `prefers-reduced-motion`.
+- Kept: one 500ms fade-and-rise on mount, hover colour/lift, chevron rotation. The reveal is a CSS keyframe animation (`Reveal.jsx`, staggered ≤160ms). It runs on mount rather than on scroll, so a section can never be captured or printed blank; everything collapses to instant under `prefers-reduced-motion`.
 
 ---
 
@@ -163,8 +165,8 @@ Mobile-first, breakpoints at 640 / 768 / 1024px.
 
 | Area | Phone (<640) | Tablet (640–1023) | Desktop (≥1024) |
 |---|---|---|---|
-| Nav | Wordmark + 44px menu button; full-screen-width dropdown panel with all links, CTA, email; Escape and link click close it, scroll locks, focus returns to the trigger | Same; inline CTA appears from 640 | Inline links + "Start a project" pill |
-| Hero | One column: headline → support → full-width stacked CTAs → assurances → mock-up → identity row. No absolute-positioned floating labels | Two CTAs inline | Two columns, copy left, mock-up right (max 540px) |
+| Nav | Wordmark + compact "Start" pill + 44px menu button; full-screen-width dropdown panel with all links, CTA, email; Escape and link click close it, scroll locks, focus returns to the trigger | Same; inline CTA appears from 640 | Inline links + "Start a project" pill |
+| Hero | One column: headline (34px) → support (17px) → full-width stacked CTAs → assurances → mock-up → identity row. No absolute-positioned floating labels | Two CTAs inline; headline 34–38px | Two equal columns, copy left, mock-up right (max 520px); headline 44–56px |
 | Tools | Wrapping two-line list | Single row, wrapping | Single row |
 | Services | Stacked cards | 3 columns from 768 | 3 columns |
 | Work | Builds stacked; gallery 2-up with 13px captions so six pieces stay scannable | Builds 3 columns; gallery 2-up | Gallery 3-up, builds 3-up |
@@ -200,17 +202,21 @@ Mobile-first, breakpoints at 640 / 768 / 1024px.
 
 | Item | Status | Where it shows |
 |---|---|---|
-| "Qimeee" as the studio wordmark | **Assumption** — the screenshot says ApdowJr; the brief says Qimeee | Nav, title, footer; change `site.brand` |
+| Brand wordmark | **Resolved** — Apdow Jr; the earlier Qimeee working title is retired | Nav, title, footer; `site.brand` |
 | Offer / audience | **Inferred** from the screenshot's services and copy | Hero, Services |
-| "24+ projects", "3+ years" | **Carried over from the existing site, not verified** | About facts row |
+| "24+ projects", "3+ years", "1 day reply" | **Carried over from the existing site and the owner's brief, not independently verified** | Hero trust bar; About |
 | "Replies within one business day" | Carried over from the existing copy ("usually reply within a day") | Hero, FAQ, Contact |
 | Engagement timelines (1–2, 3–4 weeks, ongoing) | **Placeholder, labelled on the page** | Engagements section + visible placeholder note |
 | Payment terms FAQ | **Placeholder policy** — phrased as "confirmed in your quote", confirm before publishing | FAQ |
-| Testimonials / client logos | **Intentionally absent** — no real source | — |
+| Testimonials / client logos | **Hidden, not invented** — the section renders only when real quotes are added to `testimonials` in `src/data/site.js` | Testimonials (currently not in DOM) |
 | Live demo for tflash-pro | Taken from the repo's GitHub homepage field (`tfalsh-pro.vercel.app`); looks like a typo but is the owner's own link — verify | Work card |
 | Contact email `hello@jrgraphics.design` | Carried over from the existing site | Nav menu, contact, footer, mailto |
 | Portrait, posters | Existing brand assets; the portrait is a stylised illustration | Hero, About, gallery |
 | Hero browser mock-up | **Sample layout, labelled as such** | Hero visual |
+| MideSync build | Supplied by the owner; **no public repository or deployment on the GitHub account** | Work card (links to the contact form instead) |
+| Muke E / tflash-pro links | GitHub homepage fields; `tflash-pro` points at `tfalsh-pro.vercel.app` (owner's own spelling) | Work cards |
+| Budget bands (<$1k … $6k+) | **Form options, not published pricing** — adjust in `src/data/site.js` | Contact form |
+| "Real business conversions" | Owner-supplied positioning line, not a measured result | Hero support line |
 | Dark-mode toggle | **Removed** to guarantee one contrast-checked palette | Global |
 | Social profiles | Removed generic LinkedIn/Behance/Dribbble/X links; GitHub kept | Contact, footer |
 | Pricing, availability, location, client names | **Unknown — not stated anywhere** | — |
@@ -236,7 +242,7 @@ src/
     FAQ.jsx                   single-open accordion with regions
     Contact.jsx               validated form, success state, alternative contact
     Footer.jsx                four-column footer
-    ui/Reveal.jsx             CSS/IntersectionObserver reveal, reduced-motion aware
+    ui/Reveal.jsx             mount-only CSS reveal, reduced-motion aware
     ui/SectionHeading.jsx     shared eyebrow/title/intro/action
     ui/Lightbox.jsx           focus-managed image dialog
 ```
@@ -266,3 +272,76 @@ src/
 4. **A real form endpoint** (Supabase/Vercel function) so submissions do not depend on the visitor's mail client; the success state is ready to be swapped for a server response.
 5. **Decide on pricing.** Even "projects start at X" would remove a whole round of hesitation.
 6. **Real social profiles** once they exist; dead links are worse than none.
+
+---
+
+## 11. Refinement pass — hero typography and page rhythm
+
+> Copy in this section is from the pre-rebrand pass; §12 supersedes the wording. The type measurements still apply.
+
+A second review focused on one complaint: the hero headline dominated the screen, ran to 7–8 short lines, and the page below it had loose spacing. The screenshot supplied with that review is of the **old** live site (`profiolo.vercel.app`), not this rebuild; the problems were reproduced on the rebuild and fixed in place, without changing palette, nav, section order, or copy meaning.
+
+### Why the headline needed more than a smaller font
+
+Syne ExtraBold is a very wide display face — about **0.955em per character**, measured from the font binary, versus **0.58em** for Plus Jakarta Sans ExtraBold (≈1.65× wider). A sentence-length H1 therefore cannot fit a two-column hero at a display size:
+
+| Face @ size | Column | Result |
+|---|---|---|
+| Syne 800 @ 66px (before) | ~530px | 7–8 lines, one or two words each |
+| Syne 800 @ 56px | 544px | 5–6 lines (still "Websites" alone on line 1) |
+| Jakarta 800 @ 56px (after) | 544px | 4 balanced lines |
+
+So the H1 now uses the heading family, which is already in the brand system, while Syne stays the voice for section titles and the wordmark.
+
+### Hero type scale (measured line counts)
+
+- H1: `clamp(2.125rem, 1.06rem + 2.7vw, 3.5rem)` — 65.6px → **55.8px at 1440 (−15%)**, 44.6px at 1024, 34px on phones (32px below 360px).
+- Line height 1.04 → **1.1**, tracking −0.03em → **−0.025em**, max-width 34rem, `text-wrap: balance`.
+- Resulting breaks: 1440/1280/1152/1024 and 390/360/320 → **4 even lines** ("Websites that look / sharp, load fast, / and turn visitors / into enquiries."); 1023–640 → 3 lines. No single-word lines at any width.
+- The final word "enquiries." carries the purple accent, so the hero keeps brand colour without the old giant name.
+- Lead: 19px desktop / 17px phone, line-height 1.65, width 34rem — four lines at desktop instead of six, and never smaller than 17px next to the 34px phone headline.
+- Supporting copy trimmed by two clauses for rhythm ("…create the brand visuals — one person, start to launch, for founders and small teams."); meaning, stack, and audience unchanged.
+
+### Layout and rhythm
+
+- Hero: two equal columns (was 1.02/0.98), 48px gap, mock-up max 520px (was 540) and slightly taller; top/bottom padding 128/80px at desktop (was 160/96).
+- Section rhythm: 96px desktop (was 112), so consecutive sections stop feeling like separate pages.
+- H2 capped at 40px (was 41.6) and the two headings that wrapped badly were tightened: About → "One person, start to finish." (was 4–5 lines ending in "person." at 1024), FAQ → "Questions, answered" (was 3 lines ending in "ask first").
+- Gallery sub-heading now uses the H3 scale, matching the "Web & product builds" sub-heading on the same section; supporting copy aligned to the same 16px baseline.
+- Mobile nav now shows a compact "Start" pill next to the menu button, so the primary action is reachable before opening the menu.
+
+### Anything that is still a judgement call
+
+- **Hero face:** if Syne must remain the hero voice, the only honest options are a much shorter headline or a 5–6 line stack at ≥56px. The copy is the client's, so the face changed instead of the message.
+- **Section-title width:** SectionHeading caps the title block at 42rem so the action button can sit beside it; that is why several H2s are two lines at desktop rather than one.
+- **No screenshots:** the sandbox has no headless browser, so line counts and widths above come from the real font binaries (fontkit) and the CSS clamps, not from a rendered capture. A quick look at 1440, 1024, 768, and 390 is still worth doing on a real device.
+
+---
+
+## 12. Positioning update — Apdow Jr (this revision)
+
+A full copy and positioning pass from the owner, replacing the Qimeee working title and widening the offer from "website design" to design + engineering + brand systems.
+
+### What changed
+
+- **Brand:** Qimeee → **Apdow Jr** across `site.brand`, nav, footer, page title, meta/OG tags, hero identity row, About, contact draft, and the photo alt text. Jr Graphics stays as the print/identity label. The wordmark is longer, so the phone nav uses a compact text-only "Start" pill and the hero graphic stays below it.
+- **Hero:** the support line is now "Modern web development, UI/UX design, and visual identity crafted by Apdow Jr — built for speed, clarity, and real business conversions." The three assurances were replaced by a **trust bar** (24+ projects, 3+ years, typical 1-day reply).
+- **Services:** re-headed "Solutions built to grow your brand" and re-cut into **UI/UX & web builds**, **Brand identity & visual systems**, and **Interactive & full-stack workflows**, each with three concrete deliverables.
+- **Work:** three builds — **MideSync** (product UI/UX & front-end architecture), **Muke E** (dark-mode web experience), **tflash-pro** (creative studio/portfolio system) — each with a visible **Role** line. Live preview and code buttons appear only where a real URL exists; MideSync links to the contact form instead.
+- **Process / Engagements / About / FAQ:** rewritten to match the wider offer. About now leads with "One person, start to finish" and three working principles instead of the old stat cards. FAQ is the owner's four pre-sales questions.
+- **Contact:** project type is now a set of **radio chips** (real inputs, keyboard accessible), a **budget** select was added, and the project-details placeholder changes with the selected scope. Budget is included in the email draft.
+- **Tools strip:** Supabase and Figma added.
+- **Testimonials:** the section and card design exist, wired to `testimonials` in `src/data/site.js`. It renders nothing while the array is empty — no invented names, roles, or results.
+
+### Still open (needs owner input)
+
+1. **Real testimonials.** Two or three short quotes with a name and role. Nothing will render until they are added.
+2. **Case-study detail.** "Problem → Solution → Outcome" needs real outcomes. The cards currently carry scope, role, and a truthful description; a `cases/` route could be added once the copy exists.
+3. **MideSync link.** No public repo or deployment is linked on the GitHub account; add a URL if one exists.
+4. **Confirm the trust-bar numbers** (24+, 3+, 1-day reply) before publishing.
+5. **Budget bands** in the contact form are placeholders, not pricing.
+6. **Poster titles** were left as they are on the artwork (e.g. "Xaasuus — Typographic Print"); the brief's "Aasuu" looks like a variant spelling.
+
+### Verification
+
+`npm run lint` 0 warnings/0 errors; `npm run build` green; server-side render of the full page checked for missing copy or runtime errors; no `fixed` element other than the nav, skip link, and image lightbox, so nothing floats over the contact form or footer.

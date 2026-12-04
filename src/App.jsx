@@ -5,6 +5,7 @@ import Services from './components/Services';
 import Work from './components/Work';
 import Process from './components/Process';
 import About from './components/About';
+import Testimonials from './components/Testimonials';
 import Engagements from './components/Engagements';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
@@ -29,6 +30,7 @@ export default function App() {
         <Work />
         <Process />
         <About />
+        <Testimonials />
         <Engagements />
         <FAQ />
         <Contact />

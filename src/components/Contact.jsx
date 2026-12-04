@@ -2,14 +2,26 @@ import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, ArrowUpRight, Check, CheckCircle2, Copy, Mail, Send } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 import Reveal from './ui/Reveal';
-import { projectTypes, site, timelines } from '../data/site';
+import { budgets, projectTypes, site, timelines } from '../data/site';
 
 const initialValues = {
   name: '',
   email: '',
   type: projectTypes[0],
+  budget: budgets[0],
   timeline: timelines[0],
   message: '',
+};
+
+/* The details prompt follows the selected scope, so the form adapts as you pick. */
+const messagePlaceholders = {
+  'Landing page':
+    'Tell me about the launch — the goal, the one action visitors should take, and your deadline.',
+  'Full website': 'Tell me about the site — the pages you need, who it is for, and when it should go live.',
+  'Product UI':
+    'Tell me about the product — the main screens, the people using it, and what is not working today.',
+  'Brand visuals': 'Tell me about the campaign — what it is for, where it will appear, and your deadline.',
+  'Something else': 'What are you building, who is it for, and when does it need to be live?',
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -52,11 +64,12 @@ export default function Contact() {
     }
   }, [status]);
 
-  const draft = `Hi Apdirahman,
+  const draft = `Hi Apdow Jr,
 
 ${values.message}
 
 Project type: ${values.type}
+Budget: ${values.budget}
 Timeline: ${values.timeline}
 Name: ${values.name}
 Email: ${values.email}`;
@@ -139,7 +152,7 @@ Email: ${values.email}`;
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative overflow-hidden bg-brand-50 py-16 sm:py-20 lg:py-28"
+      className="relative overflow-hidden bg-brand-50 py-16 sm:py-20 lg:py-24"
     >
       <div className="shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
@@ -149,8 +162,8 @@ Email: ${values.email}`;
               Tell me what you&apos;re building.
             </h2>
             <p className="lead mt-4">
-              Send a few lines about the goal, the pages you need, and your deadline. You will get a reply
-              within one business day — either with next steps, or a straight answer if I am not the right fit.
+              Share a quick overview of your project, timeline, and goals. I will reply within one business
+              day — with clear next steps, or a straight answer if I am not the right fit.
             </p>
           </Reveal>
 
@@ -308,20 +321,29 @@ Email: ${values.email}`;
                   </div>
                 </div>
 
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="type" className="label">
-                      What do you need?
-                    </label>
-                    <select id="type" name="type" value={values.type} onChange={update} className="field">
-                      {projectTypes.map((type) => (
-                        <option key={type} value={type}>
+                <fieldset className="mt-4">
+                  <legend className="label">What do you need?</legend>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {projectTypes.map((type) => {
+                      const active = values.type === type;
+                      return (
+                        <label key={type} className="choice" data-active={active}>
+                          <input
+                            type="radio"
+                            name="type"
+                            value={type}
+                            checked={active}
+                            onChange={update}
+                            className="sr-only"
+                          />
                           {type}
-                        </option>
-                      ))}
-                    </select>
+                        </label>
+                      );
+                    })}
                   </div>
+                </fieldset>
 
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="timeline" className="label">
                       Timeline
@@ -330,6 +352,19 @@ Email: ${values.email}`;
                       {timelines.map((timeline) => (
                         <option key={timeline} value={timeline}>
                           {timeline}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="budget" className="label">
+                      Budget
+                    </label>
+                    <select id="budget" name="budget" value={values.budget} onChange={update} className="field">
+                      {budgets.map((budget) => (
+                        <option key={budget} value={budget}>
+                          {budget}
                         </option>
                       ))}
                     </select>
@@ -351,7 +386,7 @@ Email: ${values.email}`;
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'message-error' : 'message-hint'}
                     className="field resize-y"
-                    placeholder="What are you building, who is it for, and when does it need to be live?"
+                    placeholder={messagePlaceholders[values.type]}
                   />
                   {errors.message ? (
                     <p id="message-error" className="error-text">

@@ -3,24 +3,24 @@ import SectionHeading from './ui/SectionHeading';
 
 const steps = [
   {
-    title: 'Intro call',
-    body: 'A 20-minute conversation about the goal, the audience, and what a good outcome looks like. No pitch deck.',
-    output: 'A straight answer on fit.',
+    title: 'Scope & strategy',
+    body: 'We align on the goals, the people using it, the deliverables, and the timeline — with zero fluff.',
+    output: 'A written scope, timeline, and fixed quote.',
   },
   {
-    title: 'Written scope',
-    body: 'A short document with the pages, deliverables, milestones, and a fixed price. Nothing starts until you approve it.',
-    output: 'Fixed price and dates.',
+    title: 'Design & structure',
+    body: 'Wireframes, visual direction, and UI components, crafted for clarity and speed before a line of code is written.',
+    output: 'Approved structure and a clear visual direction.',
   },
   {
-    title: 'Design & build',
-    body: 'Design first, then build in the browser. You review real screens on a link each week, so there are no surprises at the end.',
-    output: 'Weekly review links.',
+    title: 'Build & integration',
+    body: 'Clean, responsive code with real functionality, performance tuning, and QA at every milestone.',
+    output: 'A working build on a review link.',
   },
   {
     title: 'Launch & handover',
-    body: 'I test on real devices, deploy, and hand over the files and accounts with a short walkthrough.',
-    output: 'A site you can run without me.',
+    body: 'Deployment, final checks, and clear documentation, so you can move forward with confidence.',
+    output: 'A live site, the files, and a walkthrough.',
   },
 ];
 
@@ -29,7 +29,7 @@ export default function Process() {
     <section
       id="process"
       aria-labelledby="process-title"
-      className="border-y border-ink/10 bg-white/60 py-16 sm:py-20 lg:py-28"
+      className="border-y border-ink/10 bg-white/60 py-16 sm:py-20 lg:py-24"
     >
       <div className="shell">
         <Reveal>
@@ -41,7 +41,7 @@ export default function Process() {
           />
         </Reveal>
 
-        <ol className="mt-14 grid gap-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
           {steps.map((step, index) => (
             <Reveal as="li" key={step.title} delay={index * 0.06} className="relative border-t border-ink/15 pt-8">
               <span
