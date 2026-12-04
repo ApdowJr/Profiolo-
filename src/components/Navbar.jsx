@@ -75,6 +75,14 @@ export default function Navbar() {
           <div className="flex items-center gap-1.5">
             <a
               href="#contact"
+              className="btn btn-light btn-sm inline-flex sm:hidden"
+              aria-label="Start a project — jump to the contact form"
+            >
+              Start
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a
+              href="#contact"
               className="btn btn-light btn-sm hidden sm:inline-flex"
               aria-label="Start a project — jump to the contact form"
             >

@@ -43,7 +43,7 @@ const options = [
 
 export default function Engagements() {
   return (
-    <section id="engagements" aria-labelledby="engagements-title" className="py-16 sm:py-20 lg:py-28">
+    <section id="engagements" aria-labelledby="engagements-title" className="py-16 sm:py-20 lg:py-24">
       <div className="shell">
         <Reveal>
           <SectionHeading

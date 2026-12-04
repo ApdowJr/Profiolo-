@@ -139,7 +139,7 @@ Email: ${values.email}`;
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative overflow-hidden bg-brand-50 py-16 sm:py-20 lg:py-28"
+      className="relative overflow-hidden bg-brand-50 py-16 sm:py-20 lg:py-24"
     >
       <div className="shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>

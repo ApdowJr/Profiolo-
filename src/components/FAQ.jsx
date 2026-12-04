@@ -43,14 +43,14 @@ export default function FAQ() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="border-y border-ink/10 bg-white/60 py-16 sm:py-20 lg:py-28"
+      className="border-y border-ink/10 bg-white/60 py-16 sm:py-20 lg:py-24"
     >
       <div className="shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
           <SectionHeading
             eyebrow="Questions"
             titleId="faq-title"
-            title="The things people ask first"
+            title="Questions, answered"
             intro="If your question is not here, ask it directly — you will get a real answer, not a sales call."
           />
           <a href="#contact" className="btn btn-secondary mt-7">

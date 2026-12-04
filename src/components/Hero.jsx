@@ -23,7 +23,7 @@ function SampleLayout() {
         </div>
 
         <div className="mt-4 grid grid-cols-[1fr_0.8fr] items-stretch gap-3">
-          <div className="flex flex-col justify-between py-1">
+          <div className="flex min-w-0 flex-col justify-between py-1">
             <p className="font-display text-[1.2rem] font-extrabold leading-[1.15] text-white sm:text-[1.6rem]">
               Gear for the long way up.
             </p>
@@ -40,7 +40,7 @@ function SampleLayout() {
             alt=""
             width="800"
             height="1200"
-            className="h-[158px] w-full rounded-xl object-cover sm:h-[190px]"
+            className="h-[158px] w-full min-w-0 rounded-xl object-cover sm:h-[225px]"
           />
         </div>
 
@@ -63,10 +63,10 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="hero-wash relative overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-40"
+      className="hero-wash relative overflow-hidden pb-14 pt-24 sm:pb-16 sm:pt-28 lg:pb-20 lg:pt-32"
       aria-labelledby="hero-title"
     >
-      <div className="shell grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+      <div className="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-12">
         <div>
           <Reveal>
             <p className="inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-white/70 px-4 py-2 text-[13px] font-semibold text-ink-soft">
@@ -76,20 +76,21 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={0.05}>
-            <h1 id="hero-title" className="display-1 mt-6">
-              Websites that look sharp, load fast, and turn visitors into enquiries.
+            <h1 id="hero-title" className="display-1 mt-5 max-w-[34rem]">
+              Websites that look sharp, load fast, and turn visitors into{' '}
+              <span className="text-brand-600">enquiries.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <p className="lead mt-6 max-w-xl">
+            <p className="lead mt-5 max-w-[34rem]">
               Qimeee is the studio of Apdirahman (ApdowJr). I design the interface, build it in React or
-              Next.js, and create the brand visuals around it — one person, start to launch, for founders and
-              small teams who need a site they can trust.
+              Next.js, and create the brand visuals — one person, start to launch, for founders and small
+              teams.
             </p>
           </Reveal>
 
-          <Reveal delay={0.15} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <Reveal delay={0.12} className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a href="#contact" className="btn btn-primary w-full sm:w-auto">
               Start a project
               <ArrowRight size={18} aria-hidden="true" />
@@ -100,8 +101,8 @@ export default function Hero() {
             </a>
           </Reveal>
 
-          <Reveal delay={0.2}>
-            <ul className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-5">
+          <Reveal delay={0.15}>
+            <ul className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-5">
               {assurances.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-base font-medium text-ink-soft">
                   <Check size={17} strokeWidth={3} className="mt-0.5 shrink-0 text-brand-600" aria-hidden="true" />
@@ -112,7 +113,7 @@ export default function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.1} className="mx-auto w-full max-w-[540px] lg:mx-0">
+        <Reveal delay={0.08} className="mx-auto w-full max-w-[520px]">
           <div className="rounded-[1.75rem] border border-ink/10 bg-white p-2.5 shadow-lift">
             <div className="flex items-center gap-1.5 px-1.5 pb-2.5 pt-0.5">
               <span className="flex gap-1.5" aria-hidden="true">

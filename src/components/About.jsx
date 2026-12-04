@@ -10,7 +10,7 @@ const facts = [
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="on-dark noise relative overflow-hidden py-16 sm:py-20 lg:py-28">
+    <section id="about" aria-labelledby="about-title" className="on-dark noise relative overflow-hidden py-16 sm:py-20 lg:py-24">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(45rem_30rem_at_8%_10%,rgba(139,92,246,0.16),transparent_60%)]"
@@ -48,7 +48,7 @@ export default function About() {
           <Reveal>
             <p className="eyebrow">Who you are working with</p>
             <h2 id="about-title" className="display-2 mt-3 break-words">
-              One designer, one developer, one accountable person.
+              One person, start to finish.
             </h2>
           </Reveal>
 
@@ -86,7 +86,7 @@ export default function About() {
             </a>
             <a
               href={`mailto:${site.email}`}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-2 text-base font-semibold text-brand-300 underline-offset-4 hover:text-brand-200 hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-2 break-all rounded-full px-2 text-base font-semibold text-brand-300 underline-offset-4 hover:text-brand-200 hover:underline"
             >
               <Mail size={17} aria-hidden="true" />
               {site.email}

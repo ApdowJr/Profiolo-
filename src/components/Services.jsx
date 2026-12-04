@@ -46,7 +46,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="py-16 sm:py-20 lg:py-28">
+    <section id="services" aria-labelledby="services-title" className="py-16 sm:py-20 lg:py-24">
       <div className="shell">
         <Reveal>
           <SectionHeading

@@ -29,7 +29,7 @@ export default function Process() {
     <section
       id="process"
       aria-labelledby="process-title"
-      className="border-y border-ink/10 bg-white/60 py-16 sm:py-20 lg:py-28"
+      className="border-y border-ink/10 bg-white/60 py-16 sm:py-20 lg:py-24"
     >
       <div className="shell">
         <Reveal>
@@ -41,7 +41,7 @@ export default function Process() {
           />
         </Reveal>
 
-        <ol className="mt-14 grid gap-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
           {steps.map((step, index) => (
             <Reveal as="li" key={step.title} delay={index * 0.06} className="relative border-t border-ink/15 pt-8">
               <span

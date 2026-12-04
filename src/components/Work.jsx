@@ -141,7 +141,7 @@ export default function Work() {
   );
 
   return (
-    <section id="work" aria-labelledby="work-title" className="pb-16 sm:pb-20 lg:pb-28">
+    <section id="work" aria-labelledby="work-title" className="pb-16 sm:pb-20 lg:pb-24">
       <div className="shell">
         <Reveal>
           <SectionHeading
@@ -207,12 +207,12 @@ export default function Work() {
           </ul>
         </div>
 
-        <div id="design" className="mt-16">
+        <div id="design" className="mt-14">
           <div className="rounded-[2rem] bg-night p-3 sm:p-6 lg:p-8">
             <Reveal className="flex flex-wrap items-end justify-between gap-4 px-1 pb-6">
               <div className="max-w-xl">
                 <p className="eyebrow eyebrow-light">Jr Graphics · print work</p>
-                <h3 className="display-2 mt-3 text-[#F6F4EE]">Posters &amp; visual identity</h3>
+                <h3 className="display-3 mt-3 text-[#F6F4EE]">Posters &amp; visual identity</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#D8D4CB]">
                   Campaign posters, photo manipulation, and brand systems. Select a piece to see it larger.
                 </p>

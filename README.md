@@ -8,7 +8,7 @@ This rebuild replaces the original portfolio page with a clearer, conversion-foc
 
 - React 19 + Vite
 - Tailwind CSS (single, contrast-checked palette; dark used deliberately for the About and footer bands)
-- No animation library: one CSS + IntersectionObserver reveal that is disabled for reduced-motion users
+- No animation library: one CSS mount reveal (staggered, ≤160 ms) that is disabled for reduced-motion users
 - Lucide + react-icons
 
 ## Page sections
