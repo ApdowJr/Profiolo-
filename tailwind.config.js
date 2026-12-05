@@ -34,7 +34,7 @@ export default {
         },
       },
       fontFamily: {
-        display: ['Syne', 'Plus Jakarta Sans', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'sans-serif'],
         heading: ['"Plus Jakarta Sans"', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
         signature: ['Caveat', 'cursive'],

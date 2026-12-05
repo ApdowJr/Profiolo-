@@ -1,6 +1,6 @@
 # Apdow Jr landing page — design & conversion notes
 
-**Scope:** the single-page site in the original screenshot (`profiolo.vercel.app`), then refined and re-positioned as **Apdow Jr**.
+**Scope:** the single-page site in the original screenshot (`https://apdowjr.vercel.app/`), then refined and re-positioned as **Apdow Jr**.
 **Delivered as:** a rebuilt React landing page in this branch, plus this document.
 **Preview:** run `npm run dev` (the design is also deployable as-is).
 
@@ -113,7 +113,7 @@ Full final copy lives next to the markup so it can be edited in place; shared st
 
 ## 5. Visual design system
 
-The brand direction is kept: cream paper, black ink, purple accent, amber as the Jr Graphics/attention accent, Syne section titles. The hero headline uses Plus Jakarta Sans — see §11 for the measurement behind that switch.
+The brand direction is kept: cream paper, black ink, purple accent, amber as the Jr Graphics/attention accent, Plus Jakarta Sans section titles. The hero headline uses Plus Jakarta Sans — see §11 for the measurement behind that switch.
 
 ### Colour tokens and measured contrast
 
@@ -133,7 +133,7 @@ The previous accent purple `#8B5CF6` measured **3.95:1** on cream — fine for l
 ### Typography
 
 - **Hero H1:** Plus Jakarta Sans 800, `clamp(2.125rem, 1.06rem + 2.7vw, 3.5rem)`, line-height 1.1, tracking −0.025em, `text-wrap: balance`, max-width 34rem.
-- **Section titles (H2):** Syne 800, `clamp(1.75rem, 1rem + 2.1vw, 2.5rem)`, line-height 1.12, tracking −0.02em.
+- **Section titles (H2):** Plus Jakarta Sans 800, `clamp(1.75rem, 1rem + 2.1vw, 2.5rem)`, line-height 1.12, tracking −0.02em.
 - **Card/sub-section titles (H3):** Plus Jakarta Sans 800 at 22–24px.
 - **Body:** Inter, 17px base on cream sections, 16px inside cards, line-height 1.6–1.7.
 - **Labels/eyebrows:** 13px, 0.16em tracking, uppercase — never below 12px for meaningful text.
@@ -279,19 +279,19 @@ src/
 
 > Copy in this section is from the pre-rebrand pass; §12 supersedes the wording. The type measurements still apply.
 
-A second review focused on one complaint: the hero headline dominated the screen, ran to 7–8 short lines, and the page below it had loose spacing. The screenshot supplied with that review is of the **old** live site (`profiolo.vercel.app`), not this rebuild; the problems were reproduced on the rebuild and fixed in place, without changing palette, nav, section order, or copy meaning.
+A second review focused on one complaint: the hero headline dominated the screen, ran to 7–8 short lines, and the page below it had loose spacing. The screenshot supplied with that review is of the **old** live site (`https://apdowjr.vercel.app/`), not this rebuild; the problems were reproduced on the rebuild and fixed in place, without changing palette, nav, section order, or copy meaning.
 
 ### Why the headline needed more than a smaller font
 
-Syne ExtraBold is a very wide display face — about **0.955em per character**, measured from the font binary, versus **0.58em** for Plus Jakarta Sans ExtraBold (≈1.65× wider). A sentence-length H1 therefore cannot fit a two-column hero at a display size:
+Plus Jakarta Sans ExtraBold is a very wide display face — about **0.955em per character**, measured from the font binary, versus **0.58em** for Plus Jakarta Sans ExtraBold (≈1.65× wider). A sentence-length H1 therefore cannot fit a two-column hero at a display size:
 
 | Face @ size | Column | Result |
 |---|---|---|
-| Syne 800 @ 66px (before) | ~530px | 7–8 lines, one or two words each |
-| Syne 800 @ 56px | 544px | 5–6 lines (still "Websites" alone on line 1) |
+| Plus Jakarta Sans 800 @ 66px (before) | ~530px | 7–8 lines, one or two words each |
+| Plus Jakarta Sans 800 @ 56px | 544px | 5–6 lines (still "Websites" alone on line 1) |
 | Jakarta 800 @ 56px (after) | 544px | 4 balanced lines |
 
-So the H1 now uses the heading family, which is already in the brand system, while Syne stays the voice for section titles and the wordmark.
+So the H1 now uses the heading family, which is already in the brand system, while Plus Jakarta Sans stays the voice for section titles and the wordmark.
 
 ### Hero type scale (measured line counts)
 
@@ -312,7 +312,7 @@ So the H1 now uses the heading family, which is already in the brand system, whi
 
 ### Anything that is still a judgement call
 
-- **Hero face:** if Syne must remain the hero voice, the only honest options are a much shorter headline or a 5–6 line stack at ≥56px. The copy is the client's, so the face changed instead of the message.
+- **Hero face:** if Plus Jakarta Sans must remain the hero voice, the only honest options are a much shorter headline or a 5–6 line stack at ≥56px. The copy is the client's, so the face changed instead of the message.
 - **Section-title width:** SectionHeading caps the title block at 42rem so the action button can sit beside it; that is why several H2s are two lines at desktop rather than one.
 - **No screenshots:** the sandbox has no headless browser, so line counts and widths above come from the real font binaries (fontkit) and the CSS clamps, not from a rendered capture. A quick look at 1440, 1024, 768, and 390 is still worth doing on a real device.
 
