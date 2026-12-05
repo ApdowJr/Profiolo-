@@ -45,7 +45,7 @@ export default function StudioAbout() {
           </div>
           <div className="about-content">
             <div className="about-bio">
-              <p>I'm a <strong>full-stack developer</strong> and <strong>visual designer</strong> living at the intersection of logic and art. I engineer clean, scalable web products by day and craft bold visual systems by night — founder of <strong className="amber">Jr Graphics</strong>, where ambitious brands come to look fearless.</p>
+              <p>I'm a <strong>full-stack developer</strong> and <strong>visual designer</strong> living at the intersection of logic and art. I engineer clean, scalable web products by day and craft bold visual systems by night — founder of <strong className="amber">Taqib Creative</strong>, where ambitious brands come to look fearless.</p>
               <p>From React and Next.js applications to high-impact brand identities and UI systems, I bring one obsession to every build: make it work effortlessly, and make it impossible to ignore.</p>
             </div>
             <div className="about-stats">
@@ -54,8 +54,8 @@ export default function StudioAbout() {
               <div><strong>6+</strong><span>GITHUB REPOS</span></div>
             </div>
             <div className="about-actions">
-              <a className="about-action about-download" href="/Apdirahman-ApdowJr-CV.pdf" download><Download size={16}/> Download CV</a>
-              <a className="about-action about-linkedin" href={linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={14}/></a>
+              <a className="about-action about-download" href="/Apdirahman-ApdowJr-CV.pdf" download><Download aria-hidden="true" size={16}/> Download CV</a>
+              <a className="about-action about-linkedin" href={linkedin} target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" size={16}/> LinkedIn <ArrowUpRight aria-hidden="true" size={14}/></a>
               <span className="craft-tag">CODE · DESIGN · REPEAT</span>
             </div>
             <div className={'signature ' + (signed ? 'signed' : '')} ref={signatureRef} aria-label="Apdow Jr signature">

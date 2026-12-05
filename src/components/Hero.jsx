@@ -138,7 +138,7 @@ export default function Hero() {
                 <p className="text-[13px] leading-tight text-ink-muted">Designer &amp; developer</p>
               </div>
             </div>
-            <span className="chip">Founder, Jr Graphics</span>
+            <span className="chip">Founder, Taqib Creative</span>
           </div>
         </Reveal>
       </div>

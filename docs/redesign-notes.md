@@ -12,7 +12,7 @@ The screenshot is clear enough on the offer, even though it never says it in one
 
 1. **Website design + build** — React/Next.js sites, landing pages, responsive interfaces.
 2. **Product and dashboard UI** — flows, design systems, admin panels, SaaS screens.
-3. **Brand, poster and campaign visuals** — delivered through the **Jr Graphics** identity.
+3. **Brand, poster and campaign visuals** — delivered through the **Taqib Creative** identity.
 
 **Who it is for:** founders, small teams, and event/brand owners who need a credible website and matching visuals, fast, and who would rather deal with one accountable person than brief an agency. The proof on the page is self-initiated work, not client logos, so the audience is realistically early-stage businesses and independent brands.
 
@@ -22,7 +22,7 @@ The screenshot is clear enough on the offer, even though it never says it in one
 
 ### About the name
 
-The original rebuild used **Qimeee** as a working studio title, with **Apdirahman (ApdowJr)** as the person and **Jr Graphics** as the print arm. That working title has been retired: the brand is now **Apdow Jr** everywhere — nav, page title, meta, hero, about, contact draft, and footer. Jr Graphics stays as the print/identity label on the poster work.
+The original rebuild used **Qimeee** as a working studio title, with **Apdirahman (ApdowJr)** as the person and **Taqib Creative** as the print arm. That working title has been retired: the brand is now **Apdow Jr** everywhere — nav, page title, meta, hero, about, contact draft, and footer. Taqib Creative stays as the print/identity label on the poster work.
 
 The rename is centralised, so it is a one-file edit:
 
@@ -97,7 +97,7 @@ Order follows the way a stranger decides: *what is this → what do I get → ca
 | Services heading | How I Bring Ideas to Life | Solutions built to grow your brand |
 | Services intro | *(none)* | Clean engineering and intentional design, tailored to your goals. |
 | Work heading | Featured Projects | Work you can open and click |
-| Work intro | Live repositories from github.com/ApdowJr plus a curated wall of graphic design from Jr Graphics. | Selected web builds, UI systems, and visual identity pieces — each with clear scope and execution. |
+| Work intro | Live repositories from github.com/ApdowJr plus a curated wall of graphic design from Taqib Creative. | Selected web builds, UI systems, and visual identity pieces — each with clear scope and execution. |
 | About heading | Who is Apdirahman? | One person, start to finish. |
 | Process | *(none)* | Four steps, no mystery. You always know what is happening, what comes next, and what it costs. |
 | Engagements | *(none)* | Pick the shape of the project |
@@ -113,7 +113,7 @@ Full final copy lives next to the markup so it can be edited in place; shared st
 
 ## 5. Visual design system
 
-The brand direction is kept: cream paper, black ink, purple accent, amber as the Jr Graphics/attention accent, Plus Jakarta Sans section titles. The hero headline uses Plus Jakarta Sans — see §11 for the measurement behind that switch.
+The brand direction is kept: cream paper, black ink, purple accent, amber as the Taqib Creative/attention accent, Plus Jakarta Sans section titles. The hero headline uses Plus Jakarta Sans — see §11 for the measurement behind that switch.
 
 ### Colour tokens and measured contrast
 
@@ -324,7 +324,7 @@ A full copy and positioning pass from the owner, replacing the Qimeee working ti
 
 ### What changed
 
-- **Brand:** Qimeee → **Apdow Jr** across `site.brand`, nav, footer, page title, meta/OG tags, hero identity row, About, contact draft, and the photo alt text. Jr Graphics stays as the print/identity label. The wordmark is longer, so the phone nav uses a compact text-only "Start" pill and the hero graphic stays below it.
+- **Brand:** Qimeee → **Apdow Jr** across `site.brand`, nav, footer, page title, meta/OG tags, hero identity row, About, contact draft, and the photo alt text. Taqib Creative stays as the print/identity label. The wordmark is longer, so the phone nav uses a compact text-only "Start" pill and the hero graphic stays below it.
 - **Hero:** the support line is now "Modern web development, UI/UX design, and visual identity crafted by Apdow Jr — built for speed, clarity, and real business conversions." The three assurances were replaced by a **trust bar** (24+ projects, 3+ years, typical 1-day reply).
 - **Services:** re-headed "Solutions built to grow your brand" and re-cut into **UI/UX & web builds**, **Brand identity & visual systems**, and **Interactive & full-stack workflows**, each with three concrete deliverables.
 - **Work:** three builds — **MideSync** (product UI/UX & front-end architecture), **Muke E** (dark-mode web experience), **tflash-pro** (creative studio/portfolio system) — each with a visible **Role** line. Live preview and code buttons appear only where a real URL exists; MideSync links to the contact form instead.
