@@ -88,15 +88,6 @@ const designs = [
     category: 'Campaign · Art direction',
     alt: 'Sports campaign poster of a trail runner mid-stride, with orange type and motion lines.',
   },
-  {
-    src: '/images/brand-jrgraphics-1200.webp',
-    srcSet: '/images/brand-jrgraphics-800.webp 800w, /images/brand-jrgraphics-1200.webp 1200w',
-    width: 1200,
-    height: 800,
-    title: 'Jr Graphics — Brand Identity',
-    category: 'Branding · Visual identity',
-    alt: 'Jr Graphics identity mockup showing the JR monogram on a tote bag alongside purple brand cards.',
-  },
 ];
 
 function BuildCover({ build }) {
@@ -224,7 +215,7 @@ export default function Work() {
           <div className="rounded-[2rem] bg-night p-3 sm:p-6 lg:p-8">
             <Reveal className="flex flex-wrap items-end justify-between gap-4 px-1 pb-6">
               <div className="max-w-xl">
-                <p className="eyebrow eyebrow-light">Jr Graphics · print work</p>
+                <p className="eyebrow eyebrow-light">Taqib Creative · print work</p>
                 <h3 className="display-3 mt-3 text-[#F6F4EE]">Posters &amp; visual identity</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#D8D4CB]">
                   Campaign posters, photo manipulation, and brand systems. Select a piece to see it larger.

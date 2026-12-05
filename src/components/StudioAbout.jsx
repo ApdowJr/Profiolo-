@@ -45,7 +45,7 @@ export default function StudioAbout() {
           </div>
           <div className="about-content">
             <div className="about-bio">
-              <p>I'm a <strong>full-stack developer</strong> and <strong>visual designer</strong> living at the intersection of logic and art. I engineer clean, scalable web products by day and craft bold visual systems by night — founder of <strong className="amber">Jr Graphics</strong>, where ambitious brands come to look fearless.</p>
+              <p>I'm a <strong>full-stack developer</strong> and <strong>visual designer</strong> living at the intersection of logic and art. I engineer clean, scalable web products by day and craft bold visual systems by night — founder of <strong className="amber">Taqib Creative</strong>, where ambitious brands come to look fearless.</p>
               <p>From React and Next.js applications to high-impact brand identities and UI systems, I bring one obsession to every build: make it work effortlessly, and make it impossible to ignore.</p>
             </div>
             <div className="about-stats">

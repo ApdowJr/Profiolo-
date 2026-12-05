@@ -60,7 +60,7 @@ export default function About() {
               translation.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#C9C5BC]">
-              I also run <span className="font-semibold text-amber">Jr Graphics</span>, the print and identity
+              I also run <span className="font-semibold text-amber">Taqib Creative</span>, the print and identity
               side of the studio, and I care about the unglamorous parts: readable type, fast pages, obvious
               buttons, and a site you can update without calling me.
             </p>

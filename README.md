@@ -1,6 +1,6 @@
 # Apdow Jr — web builds, UI/UX, and visual identity
 
-Landing page for **Apdow Jr** — a one-person design and development practice, with **Jr Graphics** as the print and identity arm. The earlier "Qimeee" working title has been retired.
+Landing page for **Apdow Jr** — a one-person design and development practice, with **Taqib Creative** as the print and identity arm. The earlier "Qimeee" working title has been retired.
 
 This rebuild replaces the original portfolio page with a clearer, conversion-focused structure: one promise, one primary action, visible services, real work, a process, and a contact form that explains itself. The full rationale, copy deck, contrast measurements, and placeholder list are in [`docs/redesign-notes.md`](docs/redesign-notes.md).
 
