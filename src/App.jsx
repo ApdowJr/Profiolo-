@@ -1,42 +1,42 @@
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Tools from './components/Tools';
-import Services from './components/Services';
-import Work from './components/Work';
-import Process from './components/Process';
-import About from './components/About';
-import Testimonials from './components/Testimonials';
-import Engagements from './components/Engagements';
-import FAQ from './components/FAQ';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import { useState } from 'react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Menu, X, Sparkles, Layers3, Palette, Globe2 } from 'lucide-react';
 
-export default function App() {
-  return (
-    <>
-      <a
-        href="#main"
-        className="fixed left-4 top-4 z-[200] -translate-y-24 rounded-full bg-brand-700 px-5 py-3 text-sm font-bold text-white transition-transform focus:translate-y-0"
-      >
-        Skip to content
-      </a>
-
-      <Navbar />
-
-      <main id="main">
-        <Hero />
-        <Tools />
-        <Services />
-        <Work />
-        <Process />
-        <About />
-        <Testimonials />
-        <Engagements />
-        <FAQ />
-        <Contact />
-      </main>
-
-      <Footer />
-    </>
-  );
+const projects = [
+  { name: 'MideSync', category: 'PRODUCT UI · SAAS MESSAGING', description: 'A calmer way to manage customer conversations. A thoughtful product interface built for clarity at every touchpoint.', scope: 'Product UI/UX · Dashboard', visual: 'mide' },
+  { name: 'Muke E', category: 'WEB EXPERIENCE · DARK MODE', description: 'A high-contrast digital experience that brings bold visual direction and responsive design together.', scope: 'Web design · Development', visual: 'muke', link: 'https://muke-e.vercel.app' },
+  { name: 'Apex Trail', category: 'SPORTS CAMPAIGN · ART DIRECTION', description: 'An energetic campaign identity made for movement, adventure, and the moments in between.', scope: 'Campaign · Art direction', visual: 'apex' },
+  { name: 'Jr Graphics', category: 'BRANDING · VISUAL IDENTITY', description: 'A distinctive visual language with the flexibility to show up consistently across every medium.', scope: 'Identity · Brand system', visual: 'brand' },
+];
+const services = [
+  { icon: Globe2, number: '01', title: 'Custom Web Builds', description: 'Beautiful, fast websites built to turn the right visitors into real opportunities.', best: 'Businesses ready to grow', items: ['Strategy & responsive design', 'Front-end development', 'Performance & SEO foundations'] },
+  { icon: Layers3, number: '02', title: 'Product UI/UX Design', description: 'Intuitive digital experiences that make complex products feel refreshingly simple.', best: 'Startups & product teams', items: ['User flows & wireframes', 'Interface design & prototypes', 'Scalable design systems'] },
+  { icon: Palette, number: '03', title: 'Brand & Visual Identity', description: 'Memorable visual identities that give good ideas a confident presence in the world.', best: 'Ambitious new ideas', items: ['Creative direction & identity', 'Typography & color systems', 'Brand assets & guidelines'] },
+];
+const steps = [
+  ['Scope & strategy', 'We get clear on your goals, audience, and what success looks like before a single pixel moves.', 'A clear project roadmap'],
+  ['Design & structure', 'Ideas take shape into purposeful layouts and a visual direction that feels unmistakably yours.', 'A considered design direction'],
+  ['Build & polish', 'The details come together in a fast, responsive experience crafted with care.', 'A polished, working build'],
+  ['Launch & handover', 'We make the final checks, go live, and equip you with what you need for what comes next.', 'A confident launch'],
+];
+function Wordmark() { return <a className="wordmark" href="#top" aria-label="Apdow Jr home">apdow jr<span>.</span></a>; }
+function BrowserDots() { return <div className="dots"><i/><i/><i/></div>; }
+function Showcase() { return <div className="showcase" aria-label="Illustrative studio dashboard preview"><div className="show-top"><BrowserDots/><span>STUDIO / PROJECT OVERVIEW</span><span>↗</span></div><div className="show-body"><aside className="show-side"><div className="show-logo">✳</div><span className="side-active">▦</span><span>◫</span><span>◎</span><span>⌁</span><div className="side-bottom">A</div></aside><div className="show-main"><div className="show-greeting"><div><small>YOUR WORKSPACE</small><h3>Good ideas live here<span>.</span></h3><p>A little clarity for your next big thing.</p></div><span className="show-avatar">AJ</span></div><div className="show-cards"><div className="show-card purple-card"><small>THE BIG PICTURE</small><strong>Made to<br/><em>move.</em></strong><span>Strategy meets good design ↗</span><div className="orb"/></div><div className="show-card light-card"><small>PROJECT HEALTH <b>● LIVE</b></small><strong>Looking good.</strong><p>All the details, moving in the right direction.</p><div className="mini-bars"><i/><i/><i/><i/><i/><i/><i/><i/></div></div></div><div className="show-bottom"><span><b>✳</b> Thoughtful by design</span><span>01 / 03 &nbsp; ━━━</span></div></div></div><div className="floating-note"><span>✦</span><div><b>Details matter.</b><small>Made with intention</small></div></div></div>; }
+function ProjectVisual({ type }) {
+ if(type === 'mide') return <div className="art art-mide"><div className="mide-window"><div className="mide-side"><b>✳</b><span>▦</span><span>◉</span><span>▤</span><span>⚙</span></div><div className="mide-inbox"><div className="art-head"><b>Inbox</b><span>＋</span></div><div className="search-mini">⌕ &nbsp; Search conversations</div><small>ALL MESSAGES <b>8</b></small>{['Sofia Chen','James Wilson','Alex Morgan'].map((n,i)=><div className={'thread '+(!i?'active':'')} key={n}><i>{n[0]}</i><div><b>{n}</b><span>{i===0?'Sounds great, thank you!':i===1?'Can we get started?':'Perfect, let’s do it.'}</span></div></div>)}</div><div className="mide-chat"><div className="chat-head"><b>Sofia Chen</b><span>● &nbsp; Active now</span></div><div className="chat-date">TODAY, 10:24 AM</div><p>Hey! Just checking in on the project ✨</p><p className="reply">Absolutely! Everything is on track.</p><p>Sounds great, thank you!</p><div className="chat-input">Write a message... <b>↗</b></div></div></div><div className="mide-label">CONNECTED, BEAUTIFULLY <span>↗</span></div></div>;
+ if(type === 'muke') return <div className="art art-muke"><div className="muke-window"><div className="muke-nav"><b>muke<span>.</span></b><span>WORK &nbsp;&nbsp; ABOUT &nbsp;&nbsp; CONTACT</span><i>↗</i></div><div className="muke-content"><small>INDEPENDENT CREATIVE STUDIO &nbsp; ✳</small><h4>Digital<br/>with <em>depth.</em></h4><p>Thoughtful experiences for a world in motion.</p><span className="muke-button">EXPLORE OUR WORK ↗</span></div><div className="muke-circle">✳</div></div><div className="muke-phone"><b>muke<span>.</span></b><div>Ideas<br/>in <em>motion.</em></div><span>↗</span></div></div>;
+ if(type === 'apex') return <div className="art art-apex"><img src="/images/poster-apex-800.webp" alt="" loading="lazy"/><div className="apex-overlay"><small>APEX TRAIL / CAMPAIGN 01</small><div><span>MADE FOR<br/>THE <em>CLIMB.</em></span><p>Find your own way out there. ↗</p></div></div><div className="apex-stamp">OUTSIDE<br/>IS CALLING ↗</div></div>;
+ return <div className="art art-brand"><div className="brand-grid"><div className="brand-tile brand-mark"><small>THE MARK / 01</small><strong>jr<span>.</span></strong><span>JR GRAPHICS®</span></div><div className="brand-tile brand-type"><small>TYPE SYSTEM / 02</small><strong>Aa</strong><span>Confident by design.</span></div><div className="brand-tile brand-colors"><small>COLOR PALETTE / 03</small><div><i/><i/><i/><i/></div><span>MADE TO STAND OUT.</span></div><div className="brand-tile brand-word"><span>IDENTITY / 04</span><strong>Good ideas<br/><em>look good.</em></strong>✳</div></div></div>;
 }
+function App() {
+ const [menu, setMenu] = useState(false); const [type,setType] = useState('Website'); const [budget,setBudget] = useState('Not sure yet'); const [copied,setCopied] = useState(false);
+ const copyEmail = async () => { try { await navigator.clipboard.writeText('hello@jrgraphics.design'); setCopied(true); setTimeout(()=>setCopied(false), 2500); } catch { window.location.href='mailto:hello@jrgraphics.design'; } };
+ const submit = (e) => { e.preventDefault(); const data = new FormData(e.currentTarget); const body = `Hi Apdow Jr,\n\n${data.get('message')}\n\nProject type: ${type}\nBudget: ${budget}\nName: ${data.get('name')}\nEmail: ${data.get('email')}`; window.location.href = `mailto:hello@jrgraphics.design?subject=${encodeURIComponent('New project enquiry')}&body=${encodeURIComponent(body)}`; };
+ return <><a className="skip" href="#main">Skip to content</a><header className="header"><nav className="nav wrap" aria-label="Main navigation"><Wordmark/><div className="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></div><a className="nav-cta" href="#contact">Start a project <ArrowUpRight size={15}/></a><button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label={menu?'Close menu':'Open menu'}>{menu?<X/>:<Menu/>}</button><div className={'mobile-menu '+(menu?'open':'')} aria-hidden={!menu}>{['Work','Services','Process','Contact'].map(x=><a key={x} href={'#'+x.toLowerCase()} onClick={()=>setMenu(false)} tabIndex={menu?0:-1}>{x}<ArrowUpRight size={18}/></a>)}</div></nav></header>
+ <main id="main"><section className="hero wrap" id="top"><div className="hero-copy"><div className="availability"><span className="pulse"/> Available for new projects <i/> Web builds · UI/UX · Identity</div><h1>Websites that look sharp, load fast, and turn visitors into <em>enquiries.</em></h1><p className="hero-description">Thoughtful design meets purposeful development. I help ambitious people build a digital presence that looks the part and does the work.</p><div className="hero-actions"><a className="button primary" href="#contact">Start a project <ArrowRight size={17}/></a><a className="button secondary" href="#work">Explore selected work <ArrowDown size={16}/></a></div><div className="stats"><div><strong>24<span>+</span></strong><small>Projects delivered</small></div><div><strong>3<span>+</span></strong><small>Years designing & building</small></div><div><strong>&lt; 24<span>h</span></strong><small>Typical reply</small></div></div></div><div className="hero-visual"><div className="visual-caption"><span>INDEPENDENT CREATIVE PARTNER</span><span>✳ &nbsp; AVAILABLE WORLDWIDE</span></div><Showcase/><div className="visual-foot"><span>DESIGN WITH INTENTION.</span><span>BUILD FOR WHAT'S NEXT. ↗</span></div></div></section>
+ <div className="ticker"><div className="wrap ticker-inner"><span>GOOD DESIGN IS GOOD BUSINESS</span><b>✳</b><span>STRATEGY, MEET CREATIVITY</span><b>✳</b><span>MADE FOR THE AMBITIOUS</span><b>✳</b><span>DETAILS MAKE THE DIFFERENCE</span></div></div>
+ <section className="section wrap work-section" id="work"><div className="section-top"><div><div className="eyebrow"><span/> SELECTED WORK <b> / 01</b></div><h2>Work you can<br/><em>open and click.</em></h2></div><p>A selection of digital experiences and visual identities, made with equal parts intention and attention to detail.</p></div><div className="project-grid">{projects.map((p,i)=><article className="project" key={p.name}><ProjectVisual type={p.visual}/><div className="project-info"><div className="project-meta"><span>{p.category}</span><span>0{i+1} / 04</span></div><div className="project-title"><h3>{p.name}</h3><span className="project-arrow"><ArrowUpRight size={20}/></span></div><p>{p.description}</p><div className="project-bottom"><span>{p.scope}</span>{p.link?<a href={p.link} target="_blank" rel="noreferrer">Live preview ↗</a>:<a href="#contact">Enquire about similar ↗</a>}</div></div></article>)}</div></section>
+ <section className="services-section" id="services"><div className="wrap section"><div className="section-top"><div><div className="eyebrow"><span/> WHAT I DO <b> / 02</b></div><h2>Big ideas deserve<br/><em>better execution.</em></h2></div><p>From the first sketch to the final click, I bring the pieces together to make your next move a good one.</p></div><div className="service-grid">{services.map(s=><article className="service-card" key={s.title}><div className="service-head"><div className="service-icon"><s.icon size={21}/></div><span>{s.number} / 03</span></div><h3>{s.title}</h3><p>{s.description}</p><div className="best">BEST FOR <b>{s.best}</b></div><ul>{s.items.map(item=><li key={item}><Check size={15}/>{item}</li>)}</ul><a href="#contact">Let's talk about it <ArrowUpRight size={17}/></a></article>)}</div></div></section>
+ <section className="section wrap process-section" id="process"><div className="section-top"><div><div className="eyebrow"><span/> HOW IT WORKS <b> / 03</b></div><h2>Four steps,<br/><em>no mystery.</em></h2></div><p>A simple, collaborative process. No complicated jargon, no disappearing acts — just good work, together.</p></div><div className="process-grid">{steps.map((s,i)=><article className="process-card" key={s[0]}><div className="step-head"><span>0{i+1}</span><ArrowUpRight size={18}/></div><h3>{s[0]}</h3><p>{s[1]}</p><div className="deliverable"><small>YOU LEAVE WITH:</small> <b>{s[2]}</b></div></article>)}</div></section>
+ <section className="contact-section" id="contact"><div className="wrap contact-wrap"><div className="contact-copy"><div className="eyebrow light"><span/> HAVE A PROJECT IN MIND? <b> / 04</b></div><h2>Let's make<br/><em>something good.</em></h2><p>Have an idea, a question, or a project that needs a little love? I'd love to hear about it.</p><button className="email-copy" onClick={copyEmail}><span>✳</span> hello@jrgraphics.design {copied?<Check size={16}/>:<Copy size={16}/>}</button><div className="copy-status" aria-live="polite">{copied?'Email copied to clipboard':'Or drop me a note directly.'}</div><div className="contact-decoration">✳</div></div><form className="contact-form" onSubmit={submit}><div className="form-top"><span>THE START OF SOMETHING GOOD</span><Sparkles size={18}/></div><h3>Tell me a little about it.</h3><label>I'm interested in...</label><div className="chips">{['Website','Product UI/UX','Brand identity','Something else'].map(x=><button type="button" className={type===x?'selected':''} aria-pressed={type===x} onClick={()=>setType(x)} key={x}>{x}</button>)}</div><label>Estimated budget</label><div className="chips">{['Not sure yet','Under $1k','$1k–$3k','$3k+'].map(x=><button type="button" className={budget===x?'selected':''} aria-pressed={budget===x} onClick={()=>setBudget(x)} key={x}>{x}</button>)}</div><div className="form-row"><label>Your name<input name="name" placeholder="Jane Smith" required/></label><label>Email address<input name="email" type="email" placeholder="jane@company.com" required/></label></div><label>Project details<textarea name="message" placeholder="A little about your idea, goals, and timeline..." required rows="3"/></label><button className="button primary submit" type="submit">Start the conversation <ArrowUpRight size={17}/></button><small className="form-note">This opens your email app with your project details.</small></form></div><footer className="wrap footer"><Wordmark/><span>Independent design & development, made with care.</span><div><a href="https://github.com/ApdowJr" target="_blank" rel="noreferrer">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer></section></main></>;
+}
+export default App;
