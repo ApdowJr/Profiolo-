@@ -15,7 +15,7 @@ const categories = ['All', ...new Set(artwork.map((item) => item.category))];
 const archiveUrl = 'https://taqibcreative.vercel.app/';
 
 export function TaqibPreview() {
-  return <div className="art art-taqib" aria-label="Selected Taqib Creative work">
+  return <div className="art art-taqib" aria-hidden="true">
     <div className="taqib-preview-grid">
       <div className="taqib-preview-mark"><small>THE MARK / 01</small><strong>tc<span>.</span></strong><span>TAQIB CREATIVE®</span></div>
       {[artwork[1], artwork[3], artwork[4]].map((item) => <div className="taqib-preview-image" key={item.title}><img src={item.src} alt={item.alt} loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} /></div>)}
@@ -41,13 +41,13 @@ export default function TaqibArchive() {
 
   return <div className="taqib-archive">
     <div className="archive-heading">
-      <div><div className="eyebrow"><span/> TAQIB CREATIVE ARCHIVE · GRAPHIC DESIGN</div><h2>Selected posters, campaigns &amp; <em>visual craft.</em></h2></div>
-      <a href={archiveUrl} target="_blank" rel="noopener noreferrer">View full archive on Taqib Creative <ArrowUpRight size={16}/></a>
+      <div><div className="eyebrow"><span/> TAQIB CREATIVE ARCHIVE · GRAPHIC DESIGN</div><h3>Selected posters, campaigns &amp; <em>visual craft.</em></h3></div>
+      <a href={archiveUrl} target="_blank" rel="noopener noreferrer">View full archive on Taqib Creative <ArrowUpRight aria-hidden="true" size={16}/></a>
     </div>
     <div className="archive-filters" role="group" aria-label="Filter graphic design work">{categories.map((item)=><button key={item} type="button" aria-pressed={category===item} className={category===item?'active':''} onClick={()=>setCategory(item)}>{item}</button>)}</div>
-    <div className="archive-grid">{filtered.map((item)=><button className="archive-item" type="button" key={item.title} onClick={(event)=>open(item,event)} aria-label={`View ${item.title}, ${item.category}`}><img src={item.src} alt={item.alt} loading="lazy" onError={(event)=>{event.currentTarget.hidden=true;}}/><span className="archive-caption"><span><strong>{item.title}</strong><small>{item.category} · {item.type}</small></span><ArrowUpRight size={17}/></span></button>)}</div>
+    <div className="archive-grid">{filtered.map((item)=><button className="archive-item" type="button" key={item.title} onClick={(event)=>open(item,event)}><img src={item.src} alt="" loading="lazy" onError={(event)=>{event.currentTarget.hidden=true;}}/><span className="archive-caption"><span><strong>{item.title}</strong><small>{item.category} · {item.type}</small></span><ArrowUpRight aria-hidden="true" size={17}/></span></button>)}</div>
     <dialog ref={dialogRef} className="archive-dialog" onClose={onClose} onClick={(event)=>{if(event.target===event.currentTarget) event.currentTarget.close();}} aria-label={selected ? `${selected.title} artwork` : 'Artwork'}>
-      {selected && <div className="lightbox-content"><div className="lightbox-bar"><div><strong>{selected.title}</strong><span>{selected.category} · {selected.type}</span></div><button type="button" onClick={()=>dialogRef.current?.close()} aria-label="Close artwork"><X size={20}/></button></div><img src={selected.src} alt={selected.alt} onError={(event)=>{event.currentTarget.hidden=true;}}/><a href={archiveUrl} target="_blank" rel="noopener noreferrer">Explore on Taqib Creative ↗</a></div>}
+      {selected && <div className="lightbox-content"><div className="lightbox-bar"><div><strong>{selected.title}</strong><span>{selected.category} · {selected.type}</span></div><button type="button" onClick={()=>dialogRef.current?.close()} aria-label="Close artwork"><X aria-hidden="true" size={20}/></button></div><img src={selected.src} alt={selected.alt} onError={(event)=>{event.currentTarget.hidden=true;}}/><a href={archiveUrl} target="_blank" rel="noopener noreferrer">Explore on Taqib Creative <span aria-hidden="true">↗</span></a></div>}
     </dialog>
   </div>;
 }

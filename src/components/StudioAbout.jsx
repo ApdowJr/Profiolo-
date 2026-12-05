@@ -54,8 +54,8 @@ export default function StudioAbout() {
               <div><strong>6+</strong><span>GITHUB REPOS</span></div>
             </div>
             <div className="about-actions">
-              <a className="about-action about-download" href="/Apdirahman-ApdowJr-CV.pdf" download><Download size={16}/> Download CV</a>
-              <a className="about-action about-linkedin" href={linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={14}/></a>
+              <a className="about-action about-download" href="/Apdirahman-ApdowJr-CV.pdf" download><Download aria-hidden="true" size={16}/> Download CV</a>
+              <a className="about-action about-linkedin" href={linkedin} target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" size={16}/> LinkedIn <ArrowUpRight aria-hidden="true" size={14}/></a>
               <span className="craft-tag">CODE · DESIGN · REPEAT</span>
             </div>
             <div className={'signature ' + (signed ? 'signed' : '')} ref={signatureRef} aria-label="Apdow Jr signature">
