@@ -1,142 +1,157 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
 import { navLinks, site } from '../data/site';
+import ApdowMark from './ui/ApdowMark';
 
+export function Wordmark() {
+  return (
+    <a className="wordmark" href="#home" aria-label="Apdow Jr — back to top">
+      <ApdowMark className="wordmark-mark" />
+      <span className="wordmark-text">Apdow&nbsp;Jr</span>
+    </a>
+  );
+}
+
+/**
+ * Top navigation: a floating charcoal pill with monogram, centre anchor
+ * links, and an orange "Hire me" button. The mobile menu is an accessible
+ * dark panel (Escape closes, focus returns to the toggle).
+ */
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState(navLinks[0].href);
+  const headerRef = useRef(null);
   const toggleRef = useRef(null);
   const firstLinkRef = useRef(null);
 
+  /* Keep the nav in sync with scroll elevation and the section under the sticky header. */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const sections = navLinks
+      .map((link) => document.querySelector(link.href))
+      .filter(Boolean);
+
+    const update = () => {
+      setScrolled(window.scrollY > 12);
+      const header = headerRef.current;
+      const offset = window.scrollY + (header?.offsetHeight ?? 72) + 120;
+      let current = navLinks[0].href;
+
+      for (const section of sections) {
+        if (section.offsetTop <= offset) current = `#${section.id}`;
+      }
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
+        current = navLinks[navLinks.length - 1].href;
+      }
+
+      setActiveHref(current);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
   useEffect(() => {
-    if (!open) return;
-
+    if (!menuOpen) return undefined;
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
-        setOpen(false);
+        setMenuOpen(false);
         toggleRef.current?.focus();
       }
     };
-
     const onResize = () => {
-      if (window.innerWidth >= 1024) setOpen(false);
+      if (window.innerWidth > 860) setMenuOpen(false);
     };
-
+    const onPointerDown = (event) => {
+      if (!headerRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
     document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('resize', onResize);
-    document.body.style.overflow = 'hidden';
     firstLinkRef.current?.focus();
-
     return () => {
       document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('resize', onResize);
-      document.body.style.overflow = '';
     };
-  }, [open]);
+  }, [menuOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div className="shell pt-3 sm:pt-4">
-        <nav
-          aria-label="Primary"
-          className={`flex items-center justify-between gap-3 rounded-full bg-ink py-2 pl-5 pr-2 text-white transition-shadow duration-300 ${
-            scrolled ? 'shadow-lift' : 'shadow-card'
-          }`}
-        >
-          <a
-            href="#home"
-            className="flex items-center gap-1.5 rounded-full py-1 font-display text-xl font-extrabold lowercase tracking-tight"
-          >
-            {site.brand}
-            <span className="h-2 w-2 rounded-full bg-brand-400" aria-hidden="true" />
-            <span className="sr-only">— {site.tagline}</span>
-          </a>
-
-          <ul className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="inline-flex min-h-[40px] items-center rounded-full px-3.5 text-base font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex items-center gap-1.5">
+    <header ref={headerRef} className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+      <nav className="site-nav wrap" aria-label="Main navigation">
+        <Wordmark />
+        <div className="site-nav-links">
+          {navLinks.map((link) => (
             <a
-              href="#contact"
-              className="btn btn-light btn-sm hidden px-4 min-[360px]:inline-flex sm:hidden"
-              aria-label="Start a project — jump to the contact form"
+              key={link.href}
+              href={link.href}
+              aria-current={activeHref === link.href ? 'location' : undefined}
             >
-              Start
+              {link.label}
             </a>
-            <a
-              href="#contact"
-              className="btn btn-light btn-sm hidden sm:inline-flex"
-              aria-label="Start a project — jump to the contact form"
-            >
-              Start a project
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <button
-              ref={toggleRef}
-              type="button"
-              onClick={() => setOpen((value) => !value)}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              className="grid h-11 w-11 place-items-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden"
-            >
-              {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-            </button>
-          </div>
-        </nav>
-
-        <div
-          id="mobile-menu"
-          hidden={!open}
-          className="on-dark mt-2 rounded-3xl border border-white/10 p-3 shadow-lift lg:hidden"
+          ))}
+        </div>
+        <a className="nav-cta" href="#contact">
+          <span>Hire me</span>
+          <ArrowUpRight aria-hidden="true" size={15} />
+        </a>
+        <button
+          ref={toggleRef}
+          className="menu-toggle"
+          type="button"
+          onClick={() => setMenuOpen((value) => !value)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
         >
-          <ul className="flex flex-col">
+          {menuOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
+        </button>
+      </nav>
+
+      <div id="mobile-menu" className="mobile-menu wrap" hidden={!menuOpen}>
+        <nav aria-label="Mobile navigation">
+          <ul>
             {navLinks.map((link, index) => (
               <li key={link.href}>
                 <a
                   ref={index === 0 ? firstLinkRef : undefined}
                   href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-[48px] items-center rounded-2xl px-4 text-base font-semibold text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                  aria-current={activeHref === link.href ? 'location' : undefined}
+                  onClick={() => setMenuOpen(false)}
                 >
                   {link.label}
+                  <ArrowUpRight aria-hidden="true" size={18} />
                 </a>
               </li>
             ))}
           </ul>
-          <div className="mt-2 border-t border-white/10 pt-3">
-            <a
-              href="#contact"
-              onClick={() => setOpen(false)}
-              className="btn btn-light w-full"
-            >
-              Start a project
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-2 flex min-h-[44px] items-center justify-center rounded-full text-sm font-semibold text-white/70 underline-offset-4 hover:text-white hover:underline"
-            >
-              {site.email}
-            </a>
-          </div>
+        </nav>
+        <div className="mobile-menu-actions">
+          <a
+            className="button button-primary"
+            href="#contact"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span>Hire me</span>
+            <ArrowUpRight aria-hidden="true" size={16} />
+          </a>
+          <a
+            className="button button-secondary"
+            href={site.cv}
+            download
+            onClick={() => setMenuOpen(false)}
+          >
+            <span>Download CV</span>
+            <Download aria-hidden="true" size={16} />
+          </a>
         </div>
       </div>
     </header>

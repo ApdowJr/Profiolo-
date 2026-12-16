@@ -1,50 +1,88 @@
-# Apdow Jr — web builds, UI/UX, and visual identity
+# Apdow Jr — Founder of Midesync & Full-Stack Developer
 
-Landing page for **Apdow Jr** — a one-person design and development practice, with **Taqib Creative** as the print and identity arm. The earlier "Qimeee" working title has been retired.
+Personal portfolio for **Apdow Jr** — Tech Founder, Full-Stack Developer, and
+Product UI/UX Engineer. Flagship product: [Midesync](https://midesync.com).
+Profile: [github.com/ApdowJr](https://github.com/ApdowJr).
 
-This rebuild replaces the original portfolio page with a clearer, conversion-focused structure: one promise, one primary action, visible services, real work, a process, and a contact form that explains itself. The full rationale, copy deck, contrast measurements, and placeholder list are in [`docs/redesign-notes.md`](docs/redesign-notes.md).
+> **Canonical domain note:** metadata (`index.html`, `public/robots.txt`,
+> `public/sitemap.xml`) points at `https://profiolo.vercel.app`.
 
 ## Stack
 
-- React 19 + Vite
-- Tailwind CSS (single, contrast-checked palette; dark used deliberately for the About and footer bands)
-- No animation library: one CSS mount reveal (staggered, ≤160 ms) that is disabled for reduced-motion users
-- Lucide + react-icons
+- React 19 + Vite, server-side prerendered to static HTML (`scripts/prerender.js`) and hydrated on the client
+- Hand-written CSS design system in `src/index.css` (Autoprefixer only)
+- Lucide icons + react-icons (GitHub/LinkedIn glyphs)
+- One CSS mount reveal, disabled for reduced-motion users
+
+## Design system
+
+- Page background: warm cream `#FBF8F3`, raised surface `#FFFDF9`, soft tint `#F4EEE5`
+- Text: near-black `#171412`, muted warm grey `#6F675E`
+- Brand accent: editorial orange `#F2552C` (strong `#C93B14` for white text, hover `#B9320D`, soft `#FDE8E0`)
+- Dark surfaces: charcoal `#171412` and `#211D19`; footer `#11100E`
+- Floating dark pill nav, orange primary buttons, 24px cards, 32px panels
+- Typography: Inter for body, Plus Jakarta Sans for display headings
+- Full-bleed orange capabilities marquee, paused and wrapped for reduced motion
 
 ## Page sections
 
-1. Sticky nav with persistent "Start a project" CTA (compact pill on phones)
-2. Hero: outcome-led headline, positioning line, trust bar, labelled sample layout
-3. Tools strip (static, no marquee)
-4. Services: three always-visible offer cards
-5. Selected work: three builds with roles and live/code links + print gallery with accessible lightbox
-6. Process: four steps and the deliverable of each
-7. About: portrait, positioning, three working principles
-8. Testimonials: renders only when real quotes exist in `src/data/site.js` (currently hidden)
-9. Engagements: three project shapes with a clearly labelled placeholder note
-10. FAQ: four pre-sales questions
-11. Contact: scope chips + budget, validated form, truthful success state, alternative contact routes
-12. Footer: navigation, services, contact, CV, back to top
+1. Navigation — floating charcoal pill: monogram + `Apdow Jr` wordmark,
+   centre links (Home · Portfolio · Services · About · Contact) with
+   active-section highlighting, orange `Hire me` CTA, and an accessible dark
+   mobile menu
+2. Hero — editorial centred introduction: stacked headline, circular portrait
+   with an orange shape, short bio and project count on the left, founder note
+   and experience on the right, `View portfolio` / `Hire me` CTAs and CV link
+3. Selected Works — header with `See more on GitHub`, a full-width featured
+   Midesync panel, then a filterable grid of five supporting projects. The
+   featured panel has working Inbox / Automations / Analytics tabs, automation
+   switches and an AI-draft action (an illustrative interface, not a
+   screenshot). The grid filters by All · SaaS & Web · UI/UX · Tools, shows
+   three cards by default, and expands to all five
+4. Services — dark rounded three-card panel: SaaS & web development, product
+   UI/UX design, and full-stack & AI workflows; the middle card is highlighted
+   orange. Each sketch is drawn in CSS, not a screenshot
+5. About — "Why work with me": circular portrait with founder tag, statement,
+   quote, the verified metrics (`24+ Projects Completed`, `Midesync Founder &
+   Builder`, `3+ Years Experience`), contact CTA and CV link
+6. Capabilities marquee — full-bleed orange band of verified skills; decorative
+   and hidden from assistive technology
+7. Contact — dark card with direct email copy, GitHub/Midesync links and
+   socials beside the project inquiry form (Name, Email, Project Type pills,
+   Message)
+8. Footer — dark multi-column footer: brand + tagline, page links + CV, direct
+   contact details, socials, and back-to-top
 
 ## Development
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # production build
+npm run build    # production build + prerender
 npm run lint     # oxlint
 ```
 
 ## Editing content
 
-- Brand name, email, GitHub, CV path, nav links, project types, timelines, budget bands, hero stats, and testimonials: `src/data/site.js`
-- Section copy: colocated in `src/components/*.jsx`
-- Design tokens, type scale, buttons, cards, form styles: `src/index.css` + `tailwind.config.js`
-- Images: `public/images/*-800.webp` and `*-1200.webp`, used with `srcset`
+- All published copy and data (brand, email, socials, nav, projects,
+  services, metrics, form options, marquee): `src/data/site.js`
+- Section markup: `src/components/*.jsx`; `src/App.jsx` is composition only
+- Design tokens and styles: `src/index.css`; featured panel styles live in
+  `src/components/FeaturedProject.css`
+- Portrait: `public/images/portrait-800.webp` (fallback `public/about-portrait.jpg`)
+- CV: `public/Apdirahman-ApdowJr-CV.pdf`
+- Social preview and icon: `public/og-cover.png`, `public/favicon.svg`
 
 ## Notes
 
-- The contact form validates in the browser and opens a prefilled email draft. It does **not** send anything server-side; the success state says so. Swap in a form endpoint when one exists.
-- Work data is curated in `src/components/Work.jsx` rather than fetched from GitHub at runtime, so there is no third-party request or layout shift.
-- All placeholder content (engagement timelines, payment wording, unverified project counts and budget bands) is listed in §8 of the redesign notes.
-- Framer Motion was removed in this rebuild; the old `Reveal`/magnetic/tilt components were replaced by one CSS reveal primitive.
+- The contact form validates in the browser and opens a prefilled email
+  draft to `hello@midesync.com` (the public address published on
+  midesync.com). It does **not** send anything server-side; the success
+  state says so. Swap in a form endpoint when one exists.
+- Project cards use lightweight CSS interface sketches, not screenshots.
+- The Midesync preview is an interface illustration with local demo state; it
+  is not connected to product data.
+- Work data is curated in `src/data/site.js` rather than fetched from
+  GitHub at runtime, so there is no third-party request or layout shift.
+- Testimonials, client counts, employment dates, and blog posts are
+  deliberately omitted because there is no verified source content for them.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://profiolo.vercel.app/sitemap.xml

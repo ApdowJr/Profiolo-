@@ -1,5 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Qimeee">
-  <rect width="64" height="64" rx="16" fill="#121212"/>
-  <text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="34" fill="#F9F7F2">q</text>
-  <circle cx="47" cy="19" r="6" fill="#A78BFA"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Apdow Jr">
+  <defs>
+    <linearGradient id="tile" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#271D1A"/>
+      <stop offset="0.55" stop-color="#171210"/>
+      <stop offset="1" stop-color="#0D0A09"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="0.45" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#FF6A3D" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#F2552C" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#171210" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="8" y1="6" x2="118" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE7DC" stop-opacity="0.92"/>
+      <stop offset="0.28" stop-color="#FF8657" stop-opacity="0.55"/>
+      <stop offset="0.7" stop-color="#F2552C" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FF7A4A" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="26" y1="24" x2="72" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF5F0"/>
+      <stop offset="0.38" stop-color="#FFB18E"/>
+      <stop offset="1" stop-color="#F2552C"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="60" y1="45" x2="104" y2="99" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9B70"/>
+      <stop offset="0.5" stop-color="#F2552C"/>
+      <stop offset="1" stop-color="#B82F0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="32" fill="url(#tile)"/>
+  <rect x="4" y="4" width="120" height="120" rx="32" fill="url(#aura)"/>
+  <rect x="4.8" y="4.8" width="118.4" height="118.4" rx="31.2" stroke="url(#rim)" stroke-width="1.6"/>
+  <path fill="url(#wing)" d="M25.5 99C23.2 99 22.1 96.8 23.1 94.7L55.2 29.5C58.6 22.7 69.4 22.7 72.8 29.5L77.6 39.2C78.6 41.2 77.6 43.5 75.6 44.4L61 50.6L43.2 95.8C42.3 97.8 40.3 99 38.1 99H25.5Z"/>
+  <path fill="url(#fold)" d="M65.8 56.2L72.2 68.8Q73.3 71 70.8 71H59.2C57.9 71 56.8 71.8 56.3 73L53.6 79.8C52.7 82 54.3 84.4 56.7 84.4H79.6L84.8 95.8C85.7 97.8 87.7 99 89.9 99H102.5C104.8 99 105.9 96.8 104.9 94.7L84 51.9C83.2 50.3 81.4 49.6 79.8 50.3L65.8 56.2Z"/>
 </svg>
