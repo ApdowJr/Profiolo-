@@ -1,108 +1,138 @@
-import { ArrowRight, Check, Code2, Database, Palette } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Reveal from './ui/Reveal';
-import SectionHeading from './ui/SectionHeading';
+import { services } from '../data/site';
 
-const services = [
-  {
-    icon: Code2,
-    title: 'UI/UX & Web Builds',
-    summary:
-      'Custom responsive web applications and conversion-focused sites, engineered to load fast and read clearly.',
-    includes: [
-      'Custom web apps in Next.js, React, TypeScript, and Tailwind CSS',
-      'Performance optimisation, clean architecture, and mobile-first layouts',
-      'Conversion-focused landing pages and business websites',
-    ],
-    bestFor: 'founders and small teams who need a site live, not a slide deck.',
-    link: { label: 'See web builds', href: '#web-work' },
-  },
-  {
-    icon: Palette,
-    title: 'Brand Identity & Visual Systems',
-    summary:
-      'Logo systems, type hierarchies, and campaign visuals that keep every touchpoint recognisably on-brand.',
-    includes: [
-      'Logo systems, typography hierarchies, and colour guidelines',
-      'Campaign posters, social media visuals, and digital brand assets',
-      'One consistent visual direction from concept to final export',
-    ],
-    bestFor: 'launches, events, and brands that want to look fearless.',
-    link: { label: 'See design work', href: '#design' },
-  },
-  {
-    icon: Database,
-    title: 'Interactive & Full-Stack Workflows',
-    summary:
-      'The real functionality behind the interface — authentication, data, APIs, and the flows your business runs on.',
-    includes: [
-      'Back-end integration, authentication, and database-backed features',
-      'Automated communication flows, APIs, and custom client tools',
-      'A scalable foundation ready for future product growth',
-    ],
-    bestFor: 'products that need real functionality, not just a mockup.',
-    link: { label: 'See live builds', href: '#web-work' },
-  },
-];
+function EngineeringArt() {
+  return (
+    <div className="service-art service-art-engineering">
+      <div className="sa-browser">
+        <span className="sa-browser-bar">
+          <i />
+          <i />
+          <i />
+        </span>
+        <div className="sa-chart">
+          <span style={{ height: '42%' }} />
+          <span style={{ height: '64%' }} />
+          <span style={{ height: '52%' }} />
+          <span style={{ height: '82%' }} />
+          <span style={{ height: '70%' }} />
+        </div>
+        <div className="sa-code">
+          <i />
+          <i />
+          <i />
+        </div>
+      </div>
+      <span className="sa-float">React · Next.js</span>
+    </div>
+  );
+}
 
+function DesignArt() {
+  return (
+    <div className="service-art service-art-design">
+      <div className="sa-phone">
+        <span className="sa-phone-notch" />
+        <i className="is-wide" />
+        <i />
+        <i className="is-short" />
+        <div className="sa-phone-tiles">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+      <div className="sa-swatches" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+    </div>
+  );
+}
+
+function WorkflowArt() {
+  return (
+    <div className="service-art service-art-flow">
+      <div className="sa-flow-row">
+        <span className="sa-node">API</span>
+        <i className="sa-connector" />
+        <span className="sa-node is-accent">AI</span>
+        <i className="sa-connector" />
+        <span className="sa-node">App</span>
+      </div>
+      <div className="sa-flow-note">
+        <i />
+        Automate the repetitive work
+      </div>
+    </div>
+  );
+}
+
+const ART = [EngineeringArt, DesignArt, WorkflowArt];
+
+/**
+ * Services — a dark editorial panel with three clearly separated offers.
+ * The middle card is highlighted in the brand orange. Each illustration is
+ * a CSS sketch, not a screenshot.
+ */
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="py-16 sm:py-20 lg:py-24">
-      <div className="shell">
+    <section className="section services-section" id="services" aria-labelledby="services-title">
+      <div className="wrap">
         <Reveal>
-          <SectionHeading
-            eyebrow="What I do"
-            titleId="services-title"
-            title="Solutions built to grow your brand"
-            intro="Clean engineering and intentional design, tailored to your goals."
-            action={
-              <a href="#contact" className="btn btn-secondary">
-                Start a project
-                <ArrowRight size={17} aria-hidden="true" />
-              </a>
-            }
-          />
+          <div className="services-panel">
+            <div className="services-head">
+              <div>
+                <p className="eyebrow eyebrow-on-dark">Services</p>
+                <h2 id="services-title" className="section-title">
+                  What I can <span>build for you.</span>
+                </h2>
+              </div>
+              <p className="services-intro">
+                One accountable builder from first sketch to production — product thinking,
+                interface design, and engineering under one roof.
+              </p>
+            </div>
+
+            <div className="services-grid">
+              {services.map((service, index) => {
+                const Art = ART[index] ?? EngineeringArt;
+                return (
+                  <article
+                    className={`service-card${index === 1 ? ' is-featured' : ''}`}
+                    key={service.title}
+                  >
+                    <div className="service-art-wrap" aria-hidden="true">
+                      <Art />
+                    </div>
+                    <div className="service-card-body">
+                      <span className="service-index">0{index + 1}</span>
+                      <div className="service-title-row">
+                        <h3>{service.title}</h3>
+                        <a
+                          className="service-arrow"
+                          href="#contact"
+                          aria-label={`Talk about ${service.title}`}
+                        >
+                          <ArrowUpRight aria-hidden="true" size={18} />
+                        </a>
+                      </div>
+                      <p>{service.description}</p>
+                      <ul className="service-tags" aria-label="Typical tools and focus">
+                        {service.tags.map((tag) => (
+                          <li key={tag}>{tag}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
         </Reveal>
-
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <Reveal key={service.title} as="li" delay={index * 0.06} className="h-full">
-                <article className="card card-hover flex h-full flex-col p-6 sm:p-7">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-                    <Icon size={22} aria-hidden="true" />
-                  </span>
-
-                  <h3 className="display-3 mt-5">{service.title}</h3>
-                  <p className="mt-3 text-base leading-relaxed text-ink-muted">{service.summary}</p>
-
-                  <ul className="mt-5 flex flex-col gap-2.5">
-                    {service.includes.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-base leading-snug text-ink-soft">
-                        <Check
-                          size={16}
-                          strokeWidth={3}
-                          className="mt-1 shrink-0 text-brand-600"
-                          aria-hidden="true"
-                        />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <p className="mt-5 rounded-2xl bg-cream px-4 py-3 text-[14px] leading-snug text-ink-soft">
-                    <span className="font-bold text-ink">Best for:</span> {service.bestFor}
-                  </p>
-
-                  <a href={service.link.href} className="arrow-link mt-auto pt-5">
-                    {service.link.label}
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </a>
-                </article>
-              </Reveal>
-            );
-          })}
-        </ul>
       </div>
     </section>
   );

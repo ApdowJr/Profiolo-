@@ -1,122 +1,76 @@
-import { ArrowUp, Download, Mail } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa6';
+import { ArrowUp } from 'lucide-react';
+import ApdowMark from './ui/ApdowMark';
+import SocialLinks from './ui/SocialLinks';
 import { navLinks, site } from '../data/site';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-const serviceLinks = [
-  { label: 'UI/UX & web builds', href: '#services' },
-  { label: 'Brand identity & visual systems', href: '#services' },
-  { label: 'Interactive & full-stack workflows', href: '#services' },
-];
-
+/**
+ * Dark footer: brand + tagline, page links, direct contact details, and
+ * socials. The CV stays reachable here even though the header CTA now
+ * points at the contact section.
+ */
 export default function Footer() {
   return (
-    <footer className="on-dark border-t border-white/10">
-      <div className="shell py-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div>
-            <a href="#home" className="inline-flex items-center gap-1.5 font-display text-2xl font-extrabold lowercase tracking-tight text-[#F6F4EE]">
-              {site.brand}
-              <span className="h-2 w-2 rounded-full bg-brand-400" aria-hidden="true" />
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <a className="wordmark wordmark-light" href="#home" aria-label="Apdow Jr — back to top">
+              <ApdowMark className="wordmark-mark" />
+              <span className="wordmark-text">Apdow&nbsp;Jr</span>
             </a>
-            <p className="mt-3 max-w-xs text-base leading-relaxed text-[#C9C5BC]">
-              Web builds, UI/UX design, and visual identity — crafted with clarity and precision.
-            </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-brand-300 underline-offset-4 hover:text-brand-200 hover:underline"
-            >
-              <Mail size={16} aria-hidden="true" />
-              {site.email}
-            </a>
+            <p>{site.tagline}</p>
           </div>
 
-          <nav aria-labelledby="footer-explore">
-            <h2 id="footer-explore" className="text-[13px] font-bold uppercase tracking-[0.14em] text-white/60">
-              Explore
-            </h2>
-            <ul className="mt-3 flex flex-col">
+          <nav className="footer-links" aria-label="Footer navigation">
+            <h2>Explore</h2>
+            <ul>
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="inline-flex min-h-[40px] items-center text-base font-medium text-[#E7E3DA] transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </a>
+                  <a href={link.href}>{link.label}</a>
                 </li>
               ))}
-            </ul>
-          </nav>
-
-          <nav aria-labelledby="footer-services">
-            <h2 id="footer-services" className="text-[13px] font-bold uppercase tracking-[0.14em] text-white/60">
-              Services
-            </h2>
-            <ul className="mt-3 flex flex-col">
-              {serviceLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="inline-flex min-h-[40px] items-center text-base font-medium text-[#E7E3DA] transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-labelledby="footer-contact">
-            <h2 id="footer-contact" className="text-[13px] font-bold uppercase tracking-[0.14em] text-white/60">
-              Contact
-            </h2>
-            <ul className="mt-3 flex flex-col">
               <li>
-                <a
-                  href={site.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[40px] items-center gap-2 text-base font-medium text-[#E7E3DA] transition-colors hover:text-white"
-                >
-                  <FaGithub size={15} aria-hidden="true" />
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.cv}
-                  download
-                  className="inline-flex min-h-[40px] items-center gap-2 text-base font-medium text-[#E7E3DA] transition-colors hover:text-white"
-                >
-                  <Download size={15} aria-hidden="true" />
+                <a href={site.cv} download>
                   Download CV
                 </a>
               </li>
+            </ul>
+          </nav>
+
+          <nav className="footer-contact" aria-label="Get in touch">
+            <h2>Get in touch</h2>
+            <ul>
               <li>
-                <a
-                  href="#contact"
-                  className="inline-flex min-h-[40px] items-center text-base font-bold text-brand-300 underline-offset-4 hover:text-brand-200 hover:underline"
-                >
-                  Start a project
+                <a href={site.github} target="_blank" rel="noopener noreferrer">
+                  github.com/ApdowJr
                 </a>
+              </li>
+              <li>
+                <a href={site.midesync} target="_blank" rel="noopener noreferrer">
+                  midesync.com
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
             </ul>
           </nav>
+
+          <div className="footer-socials">
+            <h2>Follow along</h2>
+            <SocialLinks className="footer-social-links" />
+          </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[14px] text-[#C9C5BC]">
-            © {CURRENT_YEAR} {site.studio}. All rights reserved.
+        <div className="footer-bottom">
+          <p>
+            © {CURRENT_YEAR} {site.name}. Founder of Midesync — built with React &amp; TypeScript.
           </p>
-          <a
-            href="#home"
-            className="inline-flex min-h-[44px] w-fit items-center gap-2 text-[14px] font-semibold
-              text-[#E7E3DA] transition-colors hover:text-white"
-          >
+          <a className="back-to-top" href="#home" aria-label="Back to top">
             Back to top
-            <ArrowUp size={16} aria-hidden="true" />
+            <ArrowUp aria-hidden="true" size={15} />
           </a>
         </div>
       </div>
