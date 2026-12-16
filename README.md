@@ -20,38 +20,41 @@ Profile: [github.com/ApdowJr](https://github.com/ApdowJr).
 - Text: near-black `#171412`, muted warm grey `#6F675E`
 - Brand accent: editorial orange `#F2552C` (strong `#C93B14` for white text, hover `#B9320D`, soft `#FDE8E0`)
 - Dark surfaces: charcoal `#171412` and `#211D19`; footer `#11100E`
+- Brand mark: sculpted dual-plane `A` monogram (`src/components/ui/ApdowMark.jsx`, `public/favicon.svg`) in a charcoal squircle with a warm orange rim highlight
 - Floating dark pill nav, orange primary buttons, 24px cards, 32px panels
-- Typography: Inter for body, Plus Jakarta Sans for display headings
+- Typography: Inter for body, Plus Jakarta Sans for display headings, Gochi Hand for the hero `Apdow Jr` name accent (`--font-script`)
 - Full-bleed orange capabilities marquee, paused and wrapped for reduced motion
 
 ## Page sections
 
-1. Navigation — floating charcoal pill: monogram + `Apdow Jr` wordmark,
-   centre links (Home · Portfolio · Services · About · Contact) with
-   active-section highlighting, orange `Hire me` CTA, and an accessible dark
-   mobile menu
-2. Hero — editorial centred introduction: stacked headline, circular portrait
-   with an orange shape, short bio and project count on the left, founder note
-   and experience on the right, `View portfolio` / `Hire me` CTAs and CV link
+1. Navigation — floating charcoal pill with scroll elevation: sculpted `A`
+   monogram + `Apdow Jr` wordmark, centre links (Home · Portfolio · Services ·
+   About · Contact) with active-section highlighting, orange `Hire me` CTA, and
+   an accessible dark mobile menu (closes on Escape, outside tap, or resize)
+2. Hero — editorial centred introduction: stacked headline with Gochi Hand
+   accent on `Apdow Jr`, circular portrait with an orange shape, glassmorphic
+   availability pill, short bio and project count on the left, founder note and
+   experience on the right, `View portfolio` / `Hire me` CTAs and CV link
 3. Selected Works — header with `See more on GitHub`, a full-width featured
    Midesync panel, then a filterable grid of five supporting projects. The
    featured panel has working Inbox / Automations / Analytics tabs, automation
    switches and an AI-draft action (an illustrative interface, not a
    screenshot). The grid filters by All · SaaS & Web · UI/UX · Tools, shows
-   three cards by default, and expands to all five
+   three cards by default, expands to all five, and uses a single stretched card
+   link with preview hover lift
 4. Services — dark rounded three-card panel: SaaS & web development, product
    UI/UX design, and full-stack & AI workflows; the middle card is highlighted
-   orange. Each sketch is drawn in CSS, not a screenshot
+   orange with high-contrast ink and subtle hover motion on the CSS sketches
 5. About — "Why work with me": circular portrait with founder tag, statement,
-   quote, the verified metrics (`24+ Projects Completed`, `Midesync Founder &
+   quote, framed metric cards (`24+ Projects Completed`, `Midesync Founder &
    Builder`, `3+ Years Experience`), contact CTA and CV link
 6. Capabilities marquee — full-bleed orange band of verified skills; decorative
    and hidden from assistive technology
-7. Contact — dark card with direct email copy, GitHub/Midesync links and
-   socials beside the project inquiry form (Name, Email, Project Type pills,
-   Message)
-8. Footer — dark multi-column footer: brand + tagline, page links + CV, direct
-   contact details, socials, and back-to-top
+7. Contact — dark card with direct email copy feedback, GitHub/Midesync links
+   and socials beside the project inquiry form (Name, Email, Project Type pills,
+   Message with live 20-character progress indicator)
+8. Footer — dark multi-column footer: `Apdow Jr` brand + tagline, page links +
+   CV, direct contact details, socials, and pill-styled back-to-top control
 
 ## Development
 
@@ -71,7 +74,8 @@ npm run lint     # oxlint
   `src/components/FeaturedProject.css`
 - Portrait: `public/images/portrait-800.webp` (fallback `public/about-portrait.jpg`)
 - CV: `public/Apdirahman-ApdowJr-CV.pdf`
-- Social preview and icon: `public/og-cover.png`, `public/favicon.svg`
+- Brand mark: `src/components/ui/ApdowMark.jsx` and `public/favicon.svg`
+- Social preview: `public/og-cover.png`
 
 ## Notes
 
